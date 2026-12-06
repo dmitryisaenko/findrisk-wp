@@ -1,0 +1,76 @@
+# Test stands of the plugin: the oldest and the newest WordPress we promise to work on.
+# LOCAL ONLY (old WordPress is full of holes): ports are bound to 127.0.0.1. Run through: node tests/run.mjs
+name: findrisk-wp-stands
+
+x-wp: &wp
+  depends_on: [db]
+  networks: [stands]
+
+services:
+  db:
+    image: mariadb:10.6
+    command: ["--log-output=TABLE"]
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - ./tests/db-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [stands]
+
+  old:
+    <<: *wp
+    image: wordpress:5.0.3-php7.2-apache
+    environment: &old_env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wp_old
+    volumes:
+      - old_html:/var/www/html
+      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./tests:/tests:ro
+    ports: ["127.0.0.1:8091:80"]
+
+  old-cli:
+    <<: *wp
+    image: wordpress:cli-2.4-php7.4
+    user: "33:33"
+    environment:
+      <<: *old_env
+      HOME: /tmp
+    volumes:
+      - old_html:/var/www/html
+      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+    entrypoint: ["sleep", "infinity"]
+
+  new:
+    <<: *wp
+    image: wordpress:latest
+    environment: &new_env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_NAME: wp_new
+    volumes:
+      - new_html:/var/www/html
+      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./tests:/tests:ro
+    ports: ["127.0.0.1:8092:80"]
+
+  new-cli:
+    <<: *wp
+    image: wordpress:cli-php8.2
+    user: "33:33"
+    environment:
+      <<: *new_env
+      HOME: /tmp
+    volumes:
+      - new_html:/var/www/html
+      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  old_html:
+  new_html:
+
+networks:
+  stands:

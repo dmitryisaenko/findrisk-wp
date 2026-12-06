@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html, body { margin: 0; width: 1544px; height: 500px; overflow: hidden; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #fff;
+  background: radial-gradient(circle at 85% 20%, #1592a8 0, transparent 45%), linear-gradient(135deg, #0b5f74 0%, #0e7490 55%, #0b6378 100%); }
+.wrap { display: flex; align-items: center; height: 100%; padding: 0 84px; box-sizing: border-box; gap: 64px; }
+.left { flex: 0 0 640px; }
+.brand { display: flex; align-items: center; gap: 26px; }
+.brand svg { width: 112px; height: 112px; flex: none; }
+.name { font-size: 70px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+.tag { margin-top: 30px; font-size: 32px; line-height: 1.35; color: #d9f2f6; }
+.card { flex: 1; background: #fff; color: #1d2327; border-radius: 18px; padding: 30px 34px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+.card h3 { margin: 0 0 6px; font-size: 28px; }
+.card .sub { font-size: 21px; color: #50575e; margin-bottom: 14px; }
+.row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid #e0e0e0; font-size: 22px; font-weight: 600; }
+.pill { flex: none; padding: 3px 14px; border-radius: 999px; color: #fff; font-size: 18px; font-weight: 600; }
+.p1 { background: #b32d2e; } .p2 { background: #8a4b0f; } .p3 { background: #50575e; }
+</style></head><body><div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#ffffff" fill-opacity="0.14"/>
+        <g transform="translate(128 128) scale(0.8) translate(-127 -128)">
+          <path fill="#ffffff" d="M50 28 H184 A20 20 0 0 1 204 48 V88 H110 V228 H50 Z"/>
+          <circle fill="#f87171" cx="170" cy="150" r="31"/></g></svg>
+      <div class="name">FindRisk Check</div>
+    </div>
+    <div class="tag">Looks at your WordPress from the inside and shows what is worth fixing. Only reads, changes nothing.</div>
+  </div>
+  <div class="card">
+    <h3>What was found</h3>
+    <div class="sub">Problems found: 3</div>
+    <div class="row"><span class="pill p1">As soon as possible</span>WordPress' own files were changed</div>
+    <div class="row"><span class="pill p2">This week</span>There are PHP files in the uploads folder</div>
+    <div class="row"><span class="pill p3">Later</span>Automatic updates are switched off</div>
+  </div>
+</div></body></html>

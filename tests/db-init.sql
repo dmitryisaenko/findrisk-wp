@@ -1,0 +1,2 @@
+CREATE DATABASE wp_old;
+CREATE DATABASE wp_new;

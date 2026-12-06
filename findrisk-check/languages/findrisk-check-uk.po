@@ -1,0 +1,321 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FindRisk Check\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Checks your WordPress from the inside and shows what is worth fixing: changed files, old PHP, risky settings. Reads only, changes nothing."
+msgstr "Перевіряє WordPress зсередини і показує, що варто виправити: змінені файли, старий PHP, ризиковані налаштування. Лише читає, нічого не змінює."
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "The plugin checks your website from the inside and shows at once what is worth fixing. It only reads. The collected data stays on your website until you send it yourself for a FindRisk report."
+msgstr "Плагін перевіряє сайт зсередини і одразу показує, що варто виправити. Він лише читає. Зібрані дані лишаються на вашому сайті, доки ви самі не надішлете їх для звіту FindRisk."
+
+msgid "What the plugin reads"
+msgstr "Що плагін читає"
+
+msgid "What the plugin does not do"
+msgstr "Чого плагін не робить"
+
+msgid "the versions of WordPress, PHP and the database;"
+msgstr "версії WordPress, PHP і бази даних;"
+
+msgid "the list of plugins and themes with their versions, switched off ones too;"
+msgstr "список плагінів і тем з версіями, також вимкнених;"
+
+msgid "checksums of WordPress' own files, to find changed and extra ones;"
+msgstr "контрольні суми файлів самого WordPress, щоб знайти змінені й зайві;"
+
+msgid "names of PHP files in the uploads folder: normally there are none;"
+msgstr "назви PHP-файлів у папці завантажень: зазвичай їх там немає;"
+
+msgid "a few settings: debug mode, editing files from the dashboard, user registration;"
+msgstr "кілька налаштувань: режим налагодження, правка файлів з адмінки, реєстрація користувачів;"
+
+msgid "how many administrators there are and when they were created. Logins are hidden: \"dmytro\" becomes \"d***o\"."
+msgstr "скільки адміністраторів і коли їх створено. Логіни приховані: з «dmytro» лишається «d***o»."
+
+msgid "it does not change, delete or write anything on your website;"
+msgstr "нічого не змінює, не видаляє і не записує на сайті;"
+
+msgid "it does not read passwords, keys or the wp-config.php file;"
+msgstr "не читає паролі, ключі та файл wp-config.php;"
+
+msgid "it does not read posts, orders, messages or customers' data;"
+msgstr "не читає записи, замовлення, листи та дані покупців;"
+
+msgid "it does not run on the pages your visitors see;"
+msgstr "не працює на сторінках, які бачать відвідувачі;"
+
+msgid "it does not start by itself and does not open access to your website;"
+msgstr "не запускається сам і не відкриває доступу до сайту;"
+
+msgid "it sends the collected data nowhere except findrisk.com.ua, and only when you press the button. Your browser asks WordPress.org only for checksums of files and names the version and language of WordPress for that."
+msgstr "не надсилає зібраних даних нікуди, крім findrisk.com.ua, і лише за вашим натисканням. У WordPress.org браузер питає тільки контрольні суми файлів і називає для цього версію та мову WordPress."
+
+msgid "Please switch JavaScript on in your browser to use this page."
+msgstr "Для роботи сторінки увімкніть JavaScript у браузері."
+
+msgid "Check the website"
+msgstr "Перевірте сайт"
+
+msgid "This takes from a few seconds to a few minutes. Keep the page open. To compare the WordPress files, your browser asks WordPress.org for their checksums."
+msgstr "Це займе від кількох секунд до кількох хвилин. Не закривайте сторінку. Щоб звірити файли WordPress, браузер спитає їхні контрольні суми у WordPress.org."
+
+msgid "Check"
+msgstr "Перевірити"
+
+msgid "What was collected"
+msgstr "Що зібрано"
+
+msgid "This data stays on your website. If you send it, exactly this will be sent, and nothing else."
+msgstr "Ці дані лишаються на вашому сайті. Якщо ви їх надішлете, надішлеться саме це і нічого більше."
+
+msgid "Show all the data"
+msgstr "Показати всі дані повністю"
+
+msgid "Report by FindRisk"
+msgstr "Звіт на FindRisk"
+
+msgid "The plugin does not know the vulnerabilities of plugins and themes and does not see your website from outside: FindRisk does that. If you have a code from your FindRisk account, send the data, and the report will become more exact. The code works once. Your browser sends the data, the code is not stored on your website's server."
+msgstr "Плагін не знає про відомі вразливості плагінів і тем та не бачить сайт ззовні: це робить FindRisk. Якщо у вас є код з кабінету FindRisk, надішліть дані, і звіт стане точнішим. Код одноразовий. Дані надсилає ваш браузер, на сервері вашого сайту код не зберігається."
+
+msgid "Code from your account"
+msgstr "Код з кабінету"
+
+msgid "Send"
+msgstr "Надіслати"
+
+msgid "Save as a file"
+msgstr "Зберегти файлом"
+
+msgid "The data has been received"
+msgstr "Дані отримано"
+
+msgid "The result will appear in your report. If you no longer need the plugin, you can delete it: nothing stays on your website."
+msgstr "Результат з’явиться у вашому звіті. Якщо плагін більше не потрібен, його можна видалити: на сайті нічого не залишиться."
+
+msgid "To the list of plugins"
+msgstr "До списку плагінів"
+
+#, php-format
+msgid "Reading files: %s"
+msgstr "Читаємо файли: %s"
+
+msgid "Done. See the result below."
+msgstr "Готово. Результат нижче."
+
+msgid "The check did not work. Reload the page and try again."
+msgstr "Не вдалося перевірити. Оновіть сторінку і спробуйте ще раз."
+
+msgid "Sending..."
+msgstr "Надсилаємо..."
+
+msgid "The data has been received. The result will appear in your report."
+msgstr "Дані отримано. Результат з’явиться у вашому звіті."
+
+msgid "The code did not work: check it or get a new one in your account."
+msgstr "Код не підійшов: перевірте його або отримайте новий у кабінеті."
+
+msgid "Too many attempts. Please wait a few minutes."
+msgstr "Забагато спроб. Зачекайте кілька хвилин."
+
+msgid "FindRisk did not accept the data. Save it as a file and upload it in your account."
+msgstr "FindRisk не прийняв дані. Збережіть їх файлом і завантажте в кабінеті."
+
+msgid "FindRisk could not be reached. Save the data as a file and upload it in your account."
+msgstr "Не вдалося зв’язатися з FindRisk. Збережіть дані файлом і завантажте в кабінеті."
+
+msgid "Database"
+msgstr "База даних"
+
+msgid "Plugins"
+msgstr "Плагіни"
+
+msgid "Themes"
+msgstr "Теми"
+
+msgid "WordPress files"
+msgstr "Файли WordPress"
+
+msgid "PHP files in uploads"
+msgstr "PHP-файли в завантаженнях"
+
+msgid "Administrators"
+msgstr "Адміністратори"
+
+#, php-format
+msgid "%1$s, switched off: %2$s"
+msgstr "%1$s, з них вимкнено: %2$s"
+
+msgid "no version"
+msgstr "без версії"
+
+msgid "switched off"
+msgstr "вимкнено"
+
+msgid "What was found"
+msgstr "Що знайшли"
+
+msgid "No problems found."
+msgstr "Проблем не знайдено."
+
+#, php-format
+msgid "Problems found: %s."
+msgstr "Знайдено проблем: %s."
+
+msgid "Not everything was checked, see below."
+msgstr "Перевірено не все, дивіться нижче."
+
+msgid "This is only a look from the inside. \"No problems found\" does not mean that the website is safe."
+msgstr "Це лише перевірка зсередини. «Проблем не знайдено» не означає, що сайт у безпеці."
+
+msgid "As soon as possible"
+msgstr "Якнайшвидше"
+
+msgid "This week"
+msgstr "Цього тижня"
+
+msgid "Later"
+msgstr "Пізніше"
+
+#, php-format
+msgid "All right: %s."
+msgstr "Гаразд: %s."
+
+#, php-format
+msgid "Not checked: %s."
+msgstr "Не перевірено: %s."
+
+#, php-format
+msgid "support ended on %s"
+msgstr "підтримка закінчилася %s"
+
+#, php-format
+msgid "and %s more"
+msgstr "і ще %s"
+
+msgid "Get a code in your FindRisk account"
+msgstr "Отримати код у кабінеті FindRisk"
+
+msgid "About FindRisk"
+msgstr "Про FindRisk"
+
+msgid "Public offer"
+msgstr "Публічна оферта"
+
+msgid "Comparing the WordPress files..."
+msgstr "Звіряємо файли WordPress..."
+
+msgid "WordPress' own files were changed"
+msgstr "Змінено файли самого WordPress"
+
+msgid "Reinstall the same version of WordPress and ask your developer to find out who changed these files and why."
+msgstr "Перевстановіть WordPress тієї самої версії і попросіть розробника з’ясувати, хто і навіщо змінив ці файли."
+
+msgid "There are extra PHP files among the WordPress files"
+msgstr "Серед файлів WordPress є зайві PHP-файли"
+
+msgid "Ask your developer to look at these files and delete those the website does not need."
+msgstr "Попросіть розробника переглянути ці файли і видалити ті, що сайту не потрібні."
+
+msgid "The WordPress files do not match its version"
+msgstr "Файли WordPress не збігаються з його версією"
+
+msgid "Reinstall WordPress on the \"Updates\" page of the dashboard."
+msgstr "Перевстановіть WordPress на сторінці «Оновлення» в адмін-панелі."
+
+msgid "There are PHP files in the uploads folder"
+msgstr "У папці завантажень є PHP-файли"
+
+msgid "Ask your developer to look at these files and to forbid running PHP in the uploads folder."
+msgstr "Попросіть розробника переглянути ці файли і заборонити виконання PHP у папці завантажень."
+
+msgid "Anyone can register and gets more rights than they should"
+msgstr "Будь-хто може зареєструватися і отримати зайві права"
+
+msgid "Turn open registration off, or give new users the \"Subscriber\" role."
+msgstr "Вимкніть вільну реєстрацію або дайте новим користувачам роль «Підписник»."
+
+msgid "Debug mode shows errors to visitors"
+msgstr "Режим налагодження показує помилки відвідувачам"
+
+msgid "Turn debug mode off: ask your developer to set WP_DEBUG to false."
+msgstr "Вимкніть режим налагодження: попросіть розробника поставити WP_DEBUG у false."
+
+msgid "Debug mode is on"
+msgstr "Увімкнений режим налагодження"
+
+msgid "If your developer is not looking for anything on the website now, turn this mode off."
+msgstr "Якщо розробник зараз нічого не шукає на сайті, вимкніть цей режим."
+
+msgid "The website's files can be edited right from the dashboard"
+msgstr "Файли сайту можна правити просто з адмін-панелі"
+
+msgid "Turn the file editor off: one line in wp-config.php."
+msgstr "Вимкніть редактор файлів: один рядок у wp-config.php."
+
+msgid "Automatic updates are switched off"
+msgstr "Автоматичні оновлення вимкнені"
+
+msgid "Turn automatic security updates on, or agree who updates the website every week."
+msgstr "Увімкніть автоматичні оновлення безпеки або домовтеся, хто оновлює сайт щотижня."
+
+msgid "An administrator is called \"admin\""
+msgstr "Адміністратора звати «admin»"
+
+msgid "Create an administrator with another sign-in name and delete \"admin\"."
+msgstr "Створіть адміністратора з іншим іменем входу, а «admin» видаліть."
+
+msgid "Switched off plugins are still on the website"
+msgstr "На сайті лежать вимкнені плагіни"
+
+msgid "Delete the plugins the website does not use: switching them off is not enough."
+msgstr "Видаліть плагіни, якими сайт не користується: вимкнути недостатньо."
+
+msgid "This PHP version no longer gets security fixes"
+msgstr "Версія PHP більше не отримує виправлень безпеки"
+
+msgid "Move to a newer PHP version in the hosting panel, after checking the website on a copy."
+msgstr "Перейдіть на новішу версію PHP у панелі хостингу, спершу перевіривши сайт на копії."
+
+msgid "This database version no longer gets security fixes"
+msgstr "Версія бази даних більше не отримує виправлень безпеки"
+
+msgid "Ask the hosting whether it fixes this version by itself and when it will move to a newer one."
+msgstr "Спитайте хостинг, чи виправляє він цю версію сам і коли перейде на новішу."
+
+msgctxt "name of a check, in the middle of a sentence"
+msgid "WordPress files"
+msgstr "файли WordPress"
+
+msgid "uploads folder"
+msgstr "папка завантажень"
+
+msgid "registration"
+msgstr "реєстрація"
+
+msgid "debug mode"
+msgstr "режим налагодження"
+
+msgid "file editor"
+msgstr "редактор файлів"
+
+msgid "automatic updates"
+msgstr "автоматичні оновлення"
+
+msgid "administrator's name"
+msgstr "ім’я адміністратора"
+
+msgid "switched off plugins"
+msgstr "вимкнені плагіни"
+
+msgid "PHP version"
+msgstr "версія PHP"
+
+msgid "database version"
+msgstr "версія бази даних"

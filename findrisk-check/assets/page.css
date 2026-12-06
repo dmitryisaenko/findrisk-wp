@@ -1,0 +1,141 @@
+.findrisk-check {
+	max-width: 960px;
+}
+
+.findrisk-check [hidden] {
+	display: none;
+}
+
+.findrisk-lead {
+	max-width: 70ch;
+	font-size: 15px;
+}
+
+.findrisk-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+}
+
+.findrisk-card {
+	margin: 16px 0 0;
+	padding: 4px 20px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.findrisk-card ul {
+	margin-left: 18px;
+	list-style: disc;
+}
+
+.findrisk-message {
+	min-height: 1.5em;
+	font-weight: 600;
+}
+
+.findrisk-message.is-ok {
+	color: #0e7490;
+}
+
+.findrisk-message.is-error {
+	color: #b91c1c;
+}
+
+.findrisk-summary th {
+	width: 30%;
+	font-weight: 600;
+	text-align: left;
+	vertical-align: top;
+}
+
+.findrisk-summary ul {
+	max-height: 220px;
+	list-style: disc;
+	margin-bottom: 0;
+	overflow-y: auto;
+}
+
+.findrisk-check details {
+	margin-top: 12px;
+}
+
+.findrisk-check summary {
+	cursor: pointer;
+}
+
+.findrisk-check pre {
+	max-height: 400px;
+	overflow: auto;
+	padding: 12px;
+	background: #f6f7f7;
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.findrisk-check input[type="text"] {
+	box-sizing: border-box;
+	width: 25em;
+	max-width: 100%;
+}
+
+.findrisk-check label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.findrisk-found {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.findrisk-card ul.findrisk-problems {
+	margin: 0;
+	list-style: none;
+}
+
+.findrisk-problems > li {
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid #dcdcde;
+}
+
+.findrisk-problems p {
+	margin: 4px 0;
+}
+
+.findrisk-problems ul {
+	max-height: 160px;
+	margin-bottom: 0;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.findrisk-problems ul li {
+	margin: 0;
+}
+
+.findrisk-badge {
+	display: inline-block;
+	margin-right: 8px;
+	padding: 0 8px;
+	border-radius: 10px;
+	color: #fff;
+	font-size: 12px;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.findrisk-badge.is-high {
+	background: #b91c1c;
+}
+
+.findrisk-badge.is-medium {
+	background: #92400e;
+}
+
+.findrisk-badge.is-low {
+	background: #50575e;
+}
