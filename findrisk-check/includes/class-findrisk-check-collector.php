@@ -41,20 +41,39 @@ final class FindRisk_Check_Collector {
 	}
 
 	/**
-	 * The version from WordPress' own file: the variable in memory can be changed by a plugin that hides it.
+	 * The version from WordPress' own file: the variable in memory can be changed by a plugin that hides it, and the
+	 * check of the core files would then compare them with another version's checksums. The file is read as text,
+	 * never run; the variables in memory only when it cannot be read.
 	 *
 	 * @return array<string, mixed>
 	 */
 	private static function wordpress() {
-		$wp_version       = null;
-		$wp_local_package = null;
-		include ABSPATH . WPINC . '/version.php';
+		global $wp_version, $wp_local_package;
+
+		$source  = is_readable( ABSPATH . WPINC . '/version.php' ) ? (string) file_get_contents( ABSPATH . WPINC . '/version.php' ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$version = self::assigned( $source, 'wp_version' );
+		$locale  = self::assigned( $source, 'wp_local_package' );
+		if ( null === $version ) {
+			$version = $wp_version;
+			$locale  = isset( $wp_local_package ) ? $wp_local_package : null;
+		}
 
 		return array(
-			'version'   => self::text( $wp_version, 40 ),
-			'locale'    => self::text( null === $wp_local_package ? 'en_US' : $wp_local_package, 20 ),
+			'version'   => self::text( $version, 40 ),
+			'locale'    => self::text( null === $locale ? 'en_US' : $locale, 20 ),
 			'multisite' => is_multisite(),
 		);
+	}
+
+	/**
+	 * The string a variable is given in a PHP file's text, as WordPress writes version.php: $name = '...';
+	 *
+	 * @param string $source The file's text.
+	 * @param string $name   The variable, without the dollar sign.
+	 * @return string|null
+	 */
+	private static function assigned( $source, $name ) {
+		return preg_match( '/^\s*\$' . $name . '\s*=\s*[\'"]([^\'"]+)[\'"]\s*;/m', $source, $match ) ? $match[1] : null;
 	}
 
 	/**

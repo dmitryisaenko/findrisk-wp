@@ -4,7 +4,7 @@ Tags: security, security audit, file integrity, checksums, site health
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 0.2.6
+Stable tag: 0.2.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,9 @@ Yes. Nothing stays on the website.
 3. Sending the data to a FindRisk report with a one-time code. Without a code nothing is sent.
 
 == Changelog ==
+
+= 0.2.7 =
+* The WordPress version is read from the text of wp-includes/version.php, the file is no longer included.
 
 = 0.2.6 =
 * A folder that cannot be opened, anywhere in the walk, is shown as not checked, never as all right.
