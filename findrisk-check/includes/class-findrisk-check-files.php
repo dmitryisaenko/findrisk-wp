@@ -43,6 +43,14 @@ final class FindRisk_Check_Files {
 	const PHP_FILE = '/\.(php\d?|phtml|phps|pht|phar)$/i';
 
 	/**
+	 * A folder of the walk that could not be opened (another user's on a shared hosting, 0700): its files were not
+	 * looked at, so the walk is cut - never "nothing there". Set by list_dir(), read once a portion is taken.
+	 *
+	 * @var bool
+	 */
+	private static $unopened = false;
+
+	/**
 	 * One portion of the checksums of WordPress' own files.
 	 *
 	 * @param int    $seen  How many entries the previous portions took.
@@ -50,12 +58,19 @@ final class FindRisk_Check_Files {
 	 * @return array{files: array<string, string|null>, next: string|null, seen: int, truncated: bool}
 	 */
 	public static function core( $seen, $after = '' ) {
-		$files   = array();
-		$portion = self::portion(
+		$files          = array();
+		self::$unopened = false;
+		$portion        = self::portion(
 			self::core_entries( self::cursor( $after ) ),
 			$seen,
 			self::MAX_CORE,
 			function ( $relative, $path ) use ( &$files ) {
+				// A copy of wp-config.php (wp-config-old.php, wp-config-backup.php) holds the same passwords: named as an
+				// extra file, never read. WordPress' own sample is compared as any file of it.
+				if ( preg_match( '/^wp-config.*\.php\d?$/i', $relative ) && 'wp-config-sample.php' !== $relative ) {
+					$files[ self::name( $relative ) ] = null;
+					return;
+				}
 				$size = @filesize( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 				$sum  = false !== $size && $size <= self::MAX_BYTES && is_readable( $path ) ? @md5_file( $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 				// null = the file is there but could not be read.
@@ -63,6 +78,7 @@ final class FindRisk_Check_Files {
 			}
 		);
 
+		$portion['truncated'] = $portion['truncated'] || self::$unopened;
 		// Without wp-admin or wp-includes read, the files compared are the root's alone: not a whole check.
 		$root = rtrim( ABSPATH, '/\\' );
 		foreach ( array( 'wp-admin', 'wp-includes' ) as $dir ) {
@@ -95,6 +111,8 @@ final class FindRisk_Check_Files {
 		// host's open_basedir does not let us follow) is a walk not done, never "no PHP files".
 		$there   = '' !== $base && is_dir( $base );
 		$unread  = $there ? ! is_readable( $base ) : '' !== $base && is_link( $base );
+		// Reset before the walk is built: the generator opens the folders only while the portion takes its entries.
+		self::$unopened = false;
 		$entries = $there ? self::walk( $base, '', self::cursor( $after ) ) : new ArrayIterator( array() );
 		$portion = self::portion(
 			$entries,
@@ -117,7 +135,7 @@ final class FindRisk_Check_Files {
 				);
 			}
 		);
-		$portion['truncated'] = $portion['truncated'] || $cut || $unread;
+		$portion['truncated'] = $portion['truncated'] || $cut || $unread || self::$unopened;
 
 		return array( 'found' => $found ) + $portion;
 	}
@@ -259,6 +277,7 @@ final class FindRisk_Check_Files {
 	private static function list_dir( $dir ) {
 		$names = @scandir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		if ( ! is_array( $names ) ) {
+			self::$unopened = true;
 			return array();
 		}
 		$names = array_values( array_diff( $names, array( '.', '..' ) ) );

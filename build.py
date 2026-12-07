@@ -1,7 +1,7 @@
 """Builds the archive the clients download, and prints its checksum.
 
     python build.py                     -> dist/findrisk-check.zip
-    python build.py <folder>            -> <folder>/findrisk-check.zip (for the site: ../findrisk-back/resources/inside)
+    python build.py <folder>            -> <folder>/findrisk-check.zip (the site serves a copy of it)
 
 The same code always gives the same bytes - no file times, no compression, names in order, Unix line endings - so
 anybody can build it from this repository and compare the checksum published on findrisk.com.ua.

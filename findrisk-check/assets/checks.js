@@ -27,7 +27,12 @@
 	// Put in the root by a known plugin on purpose: Wordfence's firewall file, which .user.ini loads before every
 	// request - "remove it" would take the whole site down. Spared only while that plugin is installed (switched off
 	// too: the file stays): on a website without it the same name is a planted file. The server keeps the same list.
-	var KNOWN_EXTRA = { 'wordfence-waf.php': 'wordfence' };
+	// All In One WP Security and MalCare do the same.
+	var KNOWN_EXTRA = {
+		'wordfence-waf.php': 'wordfence',
+		'aios-bootstrap.php': 'all-in-one-wp-security-and-firewall',
+		'malcare-waf.php': 'malcare-security'
+	};
 
 	function spared( name, plugins ) {
 		if ( ! Object.prototype.hasOwnProperty.call( KNOWN_EXTRA, name ) ) {
@@ -120,8 +125,17 @@
 		return row( 'uploads', names.length ? [ finding( 'uploads-php', 'medium', names ) ] : [], ! data.uploads_php.truncated );
 	}
 
+	// A network of websites (multisite): registration is the network's setting, a plugin off here may be
+	// on at another site of it, and the administrators read are this site's - "not checked", never "all right".
+	function network( data ) {
+		return data.wordpress && data.wordpress.multisite === true;
+	}
+
 	function registration( data ) {
 		var role = data.settings.new_user_role;
+		if ( network( data ) ) {
+			return row( 'registration', [], false );
+		}
 		var severity = { administrator: 'critical', editor: 'high', shop_manager: 'high', author: 'high' };
 		if ( ! data.settings.anyone_can_register || ! role || role === 'subscriber' || role === 'customer' ) {
 			return row( 'registration', [] );
@@ -138,6 +152,9 @@
 	}
 
 	function unused( data ) {
+		if ( network( data ) ) {
+			return row( 'unused', [], false );
+		}
 		var off = data.plugins.filter( function ( plugin ) {
 			return plugin.kind === 'plugin' && ! plugin.active;
 		} ).map( function ( plugin ) {
@@ -168,7 +185,7 @@
 			debug( data ),
 			row( 'editor', data.settings.file_editor_off === false ? [ finding( 'file-editor', 'low', [ 'DISALLOW_FILE_EDIT' ] ) ] : [] ),
 			row( 'updates', data.settings.updates_off ? [ finding( 'updates-off', 'low', [ 'AUTOMATIC_UPDATER_DISABLED' ] ) ] : [] ),
-			row( 'admin', data.admins.named_admin ? [ finding( 'admin-login', 'low', [ 'admin' ] ) ] : [] ),
+			row( 'admin', data.admins.named_admin ? [ finding( 'admin-login', 'low', [ 'admin' ] ) ] : [], ! network( data ) ),
 			unused( data ),
 			ended( 'php', 'php-ended', 'medium', 'PHP', server.php, PHP_END, today ),
 			ended( 'database', 'database-ended', 'low', server.mariadb ? 'MariaDB' : 'MySQL', server.database, server.mariadb ? MARIADB_END : MYSQL_END, today )

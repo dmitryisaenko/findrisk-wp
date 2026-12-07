@@ -64,7 +64,7 @@ class Visitor {
 		return this;
 	}
 
-	// seen + after: where the previous portion stopped (FindRisk_Check_Files, from 05.12 by the name, not a count).
+	// seen + after: where the previous portion stopped (FindRisk_Check_Files: by the name, not a count).
 	part(nonce, part, seen = 0, query = '', after = '', found = 0) {
 		return this.go('/wp-admin/admin-ajax.php' + query, { method: 'POST', body: new URLSearchParams({
 			action: 'findrisk_check', nonce, part, seen: String(seen), after, found: String(found) }) });
@@ -115,7 +115,9 @@ const tree = (name) => createHash('md5').update(sh(name,
 async function test(stand) {
 	const { name, url, db } = stand;
 	console.log(`${name}: ${sh(name, 'php -r "echo PHP_VERSION;"')}`);
-	console.log('  ' + sh(name, 'php /tests/unit.php /var/www/html/wp-content/plugins/findrisk-check').trim());
+	// As the web server's user, as the plugin runs: root opens a folder whatever its rights (a folder
+	// that cannot be opened must cut the walk, and as root the test could not make one).
+	console.log('  ' + sh(name, 'php /tests/unit.php /var/www/html/wp-content/plugins/findrisk-check', 'www-data').trim());
 
 	const admin = await new Visitor(url).signIn('admin', 'admin-pass');
 	const page = await admin.go('/wp-admin/tools.php?page=findrisk-check');

@@ -185,11 +185,25 @@ final class FindRisk_Check_Collector {
 			'debug_log'            => self::constant_on( 'WP_DEBUG_LOG' ),
 			'debug_log_file'       => file_exists( WP_CONTENT_DIR . '/debug.log' ),
 			'file_editor_off'      => self::constant_on( 'DISALLOW_FILE_EDIT' ) || self::constant_on( 'DISALLOW_FILE_MODS' ),
-			'updates_off'          => self::constant_on( 'AUTOMATIC_UPDATER_DISABLED' ) || self::constant_on( 'DISALLOW_FILE_MODS' ),
+			'updates_off'          => self::updates_off(),
 			'anyone_can_register'  => (bool) get_option( 'users_can_register' ),
 			'new_user_role'        => self::text( get_option( 'default_role' ), 60 ),
 			'https'                => 0 === strpos( home_url(), 'https://' ),
 		);
+	}
+
+	/**
+	 * WordPress does not update itself, security releases included. WP_AUTO_UPDATE_CORE set to false (a
+	 * common way to stop even the security ones) and the `automatic_updater_disabled` filter count as well.
+	 *
+	 * @return bool
+	 */
+	private static function updates_off() {
+		$off = self::constant_on( 'AUTOMATIC_UPDATER_DISABLED' ) || self::constant_on( 'DISALLOW_FILE_MODS' )
+			|| ( defined( 'WP_AUTO_UPDATE_CORE' ) && false === WP_AUTO_UPDATE_CORE );
+
+		// The same filter WordPress itself asks (WP_Automatic_Updater::is_disabled), with what the constants say.
+		return (bool) apply_filters( 'automatic_updater_disabled', $off ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
 
 	/**

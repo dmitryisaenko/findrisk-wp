@@ -14,7 +14,7 @@ It only reads: no settings, tables, files or scheduled tasks are written.
 |---|---|
 | `findrisk-check/` | the plugin itself, exactly what goes into the archive |
 | `build.py` | builds `findrisk-check.zip` and prints its sha256 |
-| `lang.py` | keeps the translation template and the Ukrainian translation in step with the code |
+| `lang.py` | checks the Ukrainian translation against the code and makes its `.mo` file |
 | `tests/` | the tests: rules, PHP units on two WordPress versions, the page in a real browser, Plugin Check |
 | `docker-compose.test.yml` | two local WordPress stands for the tests (an old and a current one) |
 | `wporg-assets/` | the banner, icon and screenshots of the WordPress.org page (`src/` - what they are drawn from) |

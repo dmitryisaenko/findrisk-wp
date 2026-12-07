@@ -3,7 +3,7 @@
  * Plugin Name:       FindRisk Check
  * Plugin URI:        https://findrisk.com.ua/en/plugin
  * Description:       Checks your WordPress from the inside and shows what is worth fixing: changed files, old PHP, risky settings. Reads only, changes nothing.
- * Version:           0.2.5
+ * Version:           0.2.6
  * Requires at least: 5.0
  * Requires PHP:      7.0
  * Author:            FindRisk
@@ -32,7 +32,7 @@ if ( ! is_admin() ) {
 	return;
 }
 
-define( 'FINDRISK_CHECK_VERSION', '0.2.5' );
+define( 'FINDRISK_CHECK_VERSION', '0.2.6' );
 define( 'FINDRISK_CHECK_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-findrisk-check-mask.php';

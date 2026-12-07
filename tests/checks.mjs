@@ -1,6 +1,6 @@
 // The rules of assets/checks.js: cases of our own, and the same verdicts as the server's scanner/inside.py.
 //   node tests/checks.mjs
-// The comparison needs ../findrisk-vps (a private repository) and Python; without it, it is skipped and said so.
+// The comparison needs the scanner's code beside this folder (not public) and Python; without it, it is skipped and said so.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -52,6 +52,13 @@ same(verdict('files', (d) => { d.core_files.truncated = true; }), ['unknown'], '
 same(verdict('uploads', (d) => { d.uploads_php.truncated = true; }), ['unknown'], 'the walk through the uploads was cut short');
 same(verdict('php', (d) => { d.server.php = '9.0.1'; }), ['unknown'], 'a PHP newer than the table');
 same(verdict('database', (d) => { d.server.database = null; }), ['unknown'], 'the database did not tell its version');
+// A network of websites - registration is the network's, a plugin off here may be on at another site of
+// it, the administrators read are this site's. Not checked; a found "admin" is still a problem.
+const NETWORK = (d) => { d.wordpress.multisite = true; d.settings.anyone_can_register = true; d.settings.new_user_role = 'editor'; d.plugins.push({ slug: 'old', version: '1', kind: 'plugin', active: false }); };
+same(verdict('registration', NETWORK), ['unknown'], 'registration in a network');
+same(verdict('unused', NETWORK), ['unknown'], 'switched off plugins in a network');
+same(verdict('admin', NETWORK), ['unknown'], 'no admin login among the administrators of one site of a network');
+same(verdict('admin', (d) => { NETWORK(d); d.admins.named_admin = true; }), ['problem', 'admin-login:low'], 'an admin login in a network');
 
 // --- files ---
 same(row('files', (d) => { d.core_files.files['index.php'] = 'e'.repeat(32); }), { check: 'files', state: 'problem', findings: [{ id: 'core-changed', severity: 'high', items: ['index.php'] }] }, 'a changed file');
@@ -59,6 +66,11 @@ same(row('files', (d) => { d.core_files.files['wp-admin/x.PHTML'] = null; d.core
 // Wordfence's firewall file in the root: "remove what you do not need" would take the site down.
 const WORDFENCE = { slug: 'wordfence', name: 'Wordfence Security', version: '8.0', kind: 'plugin', active: false };
 same(verdict('files', (d) => { d.core_files.files['wordfence-waf.php'] = 'f'.repeat(32); d.plugins.push(WORDFENCE); }), ['ok'], 'a known plugin\'s own file in the root, the plugin switched off');
+// All In One WP Security and MalCare put a firewall file in the root the same way.
+for (const [file, slug] of [['aios-bootstrap.php', 'all-in-one-wp-security-and-firewall'], ['malcare-waf.php', 'malcare-security']]) {
+	same(verdict('files', (d) => { d.core_files.files[file] = 'f'.repeat(32); d.plugins.push({ ...WORDFENCE, slug }); }), ['ok'], `${file} with its plugin`);
+	same(verdict('files', (d) => { d.core_files.files[file] = 'f'.repeat(32); d.plugins.push(WORDFENCE); }), ['problem', 'core-extra:medium'], `${file} with another plugin only`);
+}
 // Without the plugin the same name is a file planted under it.
 same(verdict('files', (d) => { d.core_files.files['wordfence-waf.php'] = 'f'.repeat(32); }), ['problem', 'core-extra:medium'], 'the firewall file\'s name without Wordfence');
 same(verdict('files', (d) => { d.core_files.files['wordfence-waf.php'] = 'f'.repeat(32); d.plugins.push({ ...WORDFENCE, kind: 'mu' }); }), ['problem', 'core-extra:medium'], 'a must-use plugin named so does not spare it');
@@ -107,6 +119,7 @@ if (!existsSync(join(VPS, 'scanner/inside.py'))) {
 	for (let i = 0; i < 400; i++) {
 		const data = make((d) => {
 			d.wordpress.locale = pick('en_US', 'uk');
+			d.wordpress.multisite = chance(0.2);        // no verdict on registration and unused plugins
 			d.server = { php: `${pick(5, 7, 8)}.${pick(0, 1, 2, 3, 4, 5)}.${pick(0, 9)}`, mariadb: chance(0.5),
 				database: pick(null, '5.5.1', '5.6.2', '5.7.44', '8.0.46', '8.1.0', '8.3.0', '8.4.2', '9.1.0', '9.6.0', '9.7.4', '10.0.1', '10.4.1', '10.6.28', '10.9.1', '10.11.2', '11.2.1', '11.4.1', '11.8.1', '12.1.1', '12.3.1') };
 			Object.assign(d.settings, { debug: chance(0.5), debug_display: chance(0.5), file_editor_off: chance(0.5), updates_off: chance(0.5),
@@ -116,8 +129,9 @@ if (!existsSync(join(VPS, 'scanner/inside.py'))) {
 			for (const name of Object.keys(d.core_files.files)) {
 				if (chance(pick(0, 0, 0.1, 0.4))) d.core_files.files[name] = pick(null, 'f'.repeat(32));
 			}
-			for (const name of ['wp-admin/extra.php', 'shell.PHTML', 'wp-includes/note.txt', 'x.phps', 'wordfence-waf.php']) if (chance(0.2)) d.core_files.files[name] = 'f'.repeat(32);
+			for (const name of ['wp-admin/extra.php', 'shell.PHTML', 'wp-includes/note.txt', 'x.phps', 'wordfence-waf.php', 'aios-bootstrap.php', 'malcare-waf.php']) if (chance(0.2)) d.core_files.files[name] = 'f'.repeat(32);
 			if (chance(0.5)) d.plugins.push({ slug: 'wordfence', name: 'Wordfence', version: '8.0', kind: pick('plugin', 'mu'), active: chance(0.5) });
+			if (chance(0.3)) d.plugins.push({ slug: pick('all-in-one-wp-security-and-firewall', 'malcare-security'), name: 'Firewall', version: '5.0', kind: pick('plugin', 'mu'), active: chance(0.5) });
 			for (const name of ['2026/a.php', 'b.phar']) if (chance(0.3)) d.uploads_php.files.push({ name, empty: chance(0.3) });
 		});
 		cases.push({ data, official: pick({ locale: 'en_US', sums: SUMS }, { locale: data.wordpress.locale, sums: SUMS }, null), today: pick('2026-12-02', '2025-12-31', '2026-01-01', '2028-03-01', '2033-01-01') });

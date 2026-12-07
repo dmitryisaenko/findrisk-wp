@@ -4,7 +4,7 @@ Tags: security, security audit, file integrity, checksums, site health
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 0.2.5
+Stable tag: 0.2.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ FindRisk Check looks at your website when you press the button and shows the pro
 * files of WordPress that do not match its version;
 * PHP files in the uploads folder;
 * open registration that gives new users too many rights;
-* errors shown to visitors;
+* WordPress set to show its errors to visitors;
 * debug mode left on;
 * the file editor in the dashboard;
 * automatic updates switched off;
@@ -109,6 +109,13 @@ Yes. Nothing stays on the website.
 3. Sending the data to a FindRisk report with a one-time code. Without a code nothing is sent.
 
 == Changelog ==
+
+= 0.2.6 =
+* A folder that cannot be opened, anywhere in the walk, is shown as not checked, never as all right.
+* The firewall files of All In One WP Security and MalCare in the root are passed over while their plugin is installed.
+* Automatic updates switched off with WP_AUTO_UPDATE_CORE or a filter are noticed.
+* A copy of wp-config.php in the root is named, never read.
+* On a network of websites, registration, switched off plugins and the "admin" login are shown as not checked.
 
 = 0.2.5 =
 * An uploads, wp-admin or wp-includes folder that is a link (a deploy tool's shared folder) is checked; one that cannot be read is shown as not checked, never as all right.

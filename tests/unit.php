@@ -273,6 +273,39 @@ unlink( $root . '/site/wp-content/uploads' );
 list( $steps, $cut ) = whole_walk( 'uploads', function () {} );
 same( false, $cut, 'no uploads folder at all: nothing to find, a whole walk' );
 
+// A copy of wp-config.php holds the same passwords: named, never read; WordPress' sample is read.
+put( 'site/wp-config-old.php', '<?php define( "DB_PASSWORD", "secret" );' );
+put( 'site/wp-config-sample.php', 'sample' );
+$all = array();
+whole_walk(
+	'core',
+	function ( $data ) use ( &$all ) {
+		$all += $data['files'];
+	}
+);
+same( true, array_key_exists( 'wp-config-old.php', $all ) && null === $all['wp-config-old.php'], 'a copy of wp-config.php is named, its sum not taken' );
+same( md5( 'sample' ), isset( $all['wp-config-sample.php'] ) ? $all['wp-config-sample.php'] : null, 'the sample is compared as any file of WordPress' );
+unlink( $root . '/site/wp-config-old.php' );
+unlink( $root . '/site/wp-config-sample.php' );
+
+// A folder inside the uploads that cannot be opened (another user's on a shared hosting, 0700): it was
+// taken as empty, and a shell.php in it was "all fine". Only the top folders were checked.
+put( 'site/wp-content/uploads/2024/05/shell.php' );
+put( 'site/wp-content/uploads/2024/06/ok.jpg', 'x' );
+chmod( $root . '/site/wp-content/uploads/2024/05', 0000 );
+same( false, is_readable( $root . '/site/wp-content/uploads/2024/05' ), 'the test runs as a user a 0000 folder stops' );
+list( $steps, $cut ) = whole_walk( 'uploads', function () {} );
+same( true, $cut, 'a folder inside the uploads that cannot be opened: truncated, never "all fine"' );
+chmod( $root . '/site/wp-content/uploads/2024/05', 0755 );
+list( $steps, $cut ) = whole_walk( 'uploads', function () {} );
+same( false, $cut, 'the same folder opened: a whole walk' );
+// The same in WordPress' own folders.
+chmod( $root . '/site/wp-includes/many', 0000 );
+list( $steps, $cut ) = whole_walk( 'core', function () {} );
+same( true, $cut, 'a folder inside wp-includes that cannot be opened: truncated' );
+chmod( $root . '/site/wp-includes/many', 0755 );
+exec( 'rm -rf ' . escapeshellarg( $root . '/site/wp-content/uploads' ) );
+
 // "Silence" that is not: code behind the comment, or a long file.
 put( 'x1.php', "<?php // Silence is golden.\nsystem( 'id' );" );
 put( 'x2.php', '<?php // ' . str_repeat( 'x', 3000 ) );
