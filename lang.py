@@ -12,10 +12,10 @@ import struct
 import sys
 from pathlib import Path
 
-PLUGIN = Path(__file__).resolve().parent / "findrisk-check"
+PLUGIN = Path(__file__).resolve().parent / "idvworks-site-risk-check"
 STRING = r"'((?:[^'\\]|\\.)*)'"
-PLAIN = re.compile(r"\b__\(\s*" + STRING + r"\s*,\s*'findrisk-check'\s*\)")
-IN_CONTEXT = re.compile(r"\b_x\(\s*" + STRING + r"\s*,\s*" + STRING + r"\s*,\s*'findrisk-check'\s*\)")
+PLAIN = re.compile(r"\b__\(\s*" + STRING + r"\s*,\s*'idvworks-site-risk-check'\s*\)")
+IN_CONTEXT = re.compile(r"\b_x\(\s*" + STRING + r"\s*,\s*" + STRING + r"\s*,\s*'idvworks-site-risk-check'\s*\)")
 ANY = re.compile(r"\b(?:__|_e|_x|_ex|_n|_nx|_n_noop|esc_html__|esc_html_e|esc_html_x|esc_attr__|esc_attr_e|esc_attr_x)\(")
 PLACEHOLDER = re.compile(r"%(?:\d\$)?[a-z]")
 
@@ -33,7 +33,7 @@ def in_code() -> set[tuple[str | None, str]]:
         if len(ANY.findall(code)) != len(plain) + len(context):
             raise ValueError(f"{path.name}: a phrase this script cannot read")
         found |= {(None, text(p)) for p in plain} | {(text(c), text(p)) for p, c in context}
-    main_file = (PLUGIN / "findrisk-check.php").read_text(encoding="utf-8")
+    main_file = (PLUGIN / "idvworks-site-risk-check.php").read_text(encoding="utf-8")
     found.add((None, re.search(r"^ \* Description:\s+(.+)$", main_file, re.M).group(1).strip()))
     return found
 

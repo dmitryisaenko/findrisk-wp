@@ -2,7 +2,7 @@
 /**
  * Hides a login before it leaves the website.
  *
- * @package FindRisk_Check
+ * @package Idvworks_Site_Risk_Check
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * "dmytro" becomes "d***o": enough for the owner to recognise, not enough to sign in with.
  */
-final class FindRisk_Check_Mask {
+final class Idvworks_Site_Risk_Check_Mask {
 
 	/**
 	 * The first and the last character with three stars between them, whatever the length: the mask must not give the

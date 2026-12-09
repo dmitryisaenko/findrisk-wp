@@ -1,19 +1,19 @@
-# FindRisk Check
+# IDV-Works Site Risk Check
 
 A WordPress plugin that looks at a website from the inside and shows what is worth fixing: changed WordPress files,
 extra PHP files, PHP files in the uploads folder, risky settings, a PHP or database version without security fixes.
 It only reads: no settings, tables, files or scheduled tasks are written.
 
 - Plugin page: https://findrisk.com.ua/en/plugin
-- What the plugin checks, what it sends and when: [findrisk-check/readme.txt](findrisk-check/readme.txt)
+- What the plugin checks, what it sends and when: [idvworks-site-risk-check/readme.txt](idvworks-site-risk-check/readme.txt)
 - The data it collects, format 1: [FORMAT.md](FORMAT.md)
 
 ## What is here
 
 | Path | What it is |
 |---|---|
-| `findrisk-check/` | the plugin itself, exactly what goes into the archive |
-| `build.py` | builds `findrisk-check.zip` and prints its sha256 |
+| `idvworks-site-risk-check/` | the plugin itself, exactly what goes into the archive |
+| `build.py` | builds `idvworks-site-risk-check.zip` and prints its sha256 |
 | `lang.py` | checks the Ukrainian translation against the code and makes its `.mo` file |
 | `tests/` | the tests: rules, PHP units on two WordPress versions, the page in a real browser, Plugin Check |
 | `docker-compose.test.yml` | two local WordPress stands for the tests (an old and a current one) |
@@ -28,7 +28,7 @@ same code gives the same bytes, so you can rebuild it and compare the checksum w
 python build.py
 ```
 
-It writes `dist/findrisk-check.zip` and prints its version and sha256.
+It writes `dist/idvworks-site-risk-check.zip` and prints its version and sha256.
 
 ## Tests
 

@@ -3,7 +3,7 @@
  *
  * The rules are the same as FindRisk's server uses for the data sent to it; a test compares the two on the same data.
  *
- * window.findriskChecks.judge( data, official, today ) gives rows { check, state, findings }:
+ * window.idvworksSiteRiskChecks.judge( data, official, today ) gives rows { check, state, findings }:
  *   state     problem | ok | unknown (could not be checked: never shown as "all is well")
  *   findings  { id, severity, items, ended? }
  * official = { locale, sums } of WordPress.org, or null when there are none.
@@ -192,5 +192,5 @@
 		];
 	}
 
-	window.findriskChecks = { judge: judge, tables: { PHP_END: PHP_END, MYSQL_END: MYSQL_END, MARIADB_END: MARIADB_END } };
+	window.idvworksSiteRiskChecks = { judge: judge, tables: { PHP_END: PHP_END, MYSQL_END: MYSQL_END, MARIADB_END: MARIADB_END } };
 }() );

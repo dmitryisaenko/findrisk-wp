@@ -64,10 +64,10 @@ class Visitor {
 		return this;
 	}
 
-	// seen + after: where the previous portion stopped (FindRisk_Check_Files: by the name, not a count).
+	// seen + after: where the previous portion stopped (Idvworks_Site_Risk_Check_Files: by the name, not a count).
 	part(nonce, part, seen = 0, query = '', after = '', found = 0) {
 		return this.go('/wp-admin/admin-ajax.php' + query, { method: 'POST', body: new URLSearchParams({
-			action: 'findrisk_check', nonce, part, seen: String(seen), after, found: String(found) }) });
+			action: 'idvworks_site_risk_check', nonce, part, seen: String(seen), after, found: String(found) }) });
 	}
 }
 
@@ -79,7 +79,7 @@ function setUp({ name, url }) {
 	for (const [login, role] of [['dmytro', 'administrator'], ['olenka', 'editor'], ['reader', 'subscriber']]) {
 		wp(`user create ${login} ${login}@example.test --role=${role} --user_pass=${login}-pass`);
 	}
-	wp('plugin activate findrisk-check');
+	wp('plugin activate idvworks-site-risk-check');
 	// What a portion must find, and what it must not touch.
 	sh(name, `cd /var/www/html
 		echo '<?php echo 1;' > wp-includes/extra.php
@@ -91,7 +91,7 @@ function setUp({ name, url }) {
 		echo '<?php echo 4;' > /outside/secret.php
 		ln -s /outside wp-includes/linked
 		printf '<?php\\n/* Plugin Name: Always on\\nVersion: 3.2 */\\n$GLOBALS["wp_version"] = "9.9.9";
-add_action("wp_ajax_stand_nonce", function () { die(wp_create_nonce("findrisk-check")); });' > wp-content/mu-plugins/hide.php
+add_action("wp_ajax_stand_nonce", function () { die(wp_create_nonce("idvworks-site-risk-check")); });' > wp-content/mu-plugins/hide.php
 		chown -R 33:33 wp-content/uploads wp-content/mu-plugins`);
 }
 
@@ -117,11 +117,11 @@ async function test(stand) {
 	console.log(`${name}: ${sh(name, 'php -r "echo PHP_VERSION;"')}`);
 	// As the web server's user, as the plugin runs: root opens a folder whatever its rights (a folder
 	// that cannot be opened must cut the walk, and as root the test could not make one).
-	console.log('  ' + sh(name, 'php /tests/unit.php /var/www/html/wp-content/plugins/findrisk-check', 'www-data').trim());
+	console.log('  ' + sh(name, 'php /tests/unit.php /var/www/html/wp-content/plugins/idvworks-site-risk-check', 'www-data').trim());
 
 	const admin = await new Visitor(url).signIn('admin', 'admin-pass');
-	const page = await admin.go('/wp-admin/tools.php?page=findrisk-check');
-	const nonce = page.text.match(/findriskCheck = {.*?"nonce":"([0-9a-f]+)"/)?.[1];     // WordPress has nonces of its own on the page
+	const page = await admin.go('/wp-admin/tools.php?page=idvworks-site-risk-check');
+	const nonce = page.text.match(/idvworksSiteRiskCheck = {.*?"nonce":"([0-9a-f]+)"/)?.[1];     // WordPress has nonces of its own on the page
 	check(page.status === 200 && nonce, 'the page opens for an administrator', String(page.status));
 	check(!/(Warning|Notice|Deprecated|Fatal error)<\/b>/.test(page.text), 'no PHP complaints on the page');
 
@@ -135,8 +135,8 @@ async function test(stand) {
 		check(/^[0-9a-f]{10}$/.test(own), `${login} has a nonce`, own);
 		const answer = await other.part(own, 'site');
 		check(answer.status === 403 && !answer.text.includes('plugins'), `${login} is refused`, `${answer.status}`);
-		const tools = await other.go('/wp-admin/tools.php?page=findrisk-check');
-		check(tools.status === 403 && !tools.text.includes('data-findrisk-check'), `${login} does not see the page`, `${tools.status}`);
+		const tools = await other.go('/wp-admin/tools.php?page=idvworks-site-risk-check');
+		check(tools.status === 403 && !tools.text.includes('data-idvworks-site-risk-check'), `${login} does not see the page`, `${tools.status}`);
 	}
 	for (const bad of ['', '0123456789', nonce + '0']) {
 		check((await admin.part(bad, 'site')).status === 403, `a wrong nonce "${bad}" is refused`);
@@ -144,10 +144,10 @@ async function test(stand) {
 	check((await admin.part(nonce, 'options')).status === 400, 'an unknown part is refused');
 	check((await admin.part(nonce, '../../wp-config')).status === 400, 'a path as a part is refused');
 	const home = await visitor.go('/');
-	check(home.status === 200 && !/findrisk/i.test(home.text), 'nothing of ours on the page of a visitor');
-	for (const file of ['findrisk-check.php', 'includes/class-findrisk-check-page.php', 'includes/class-findrisk-check-collector.php',
-		'includes/class-findrisk-check-files.php', 'includes/class-findrisk-check-texts.php', 'includes/class-findrisk-check-mask.php']) {
-		const direct = await visitor.go(`/wp-content/plugins/findrisk-check/${file}`);
+	check(home.status === 200 && !/findrisk|idvworks/i.test(home.text), 'nothing of ours on the page of a visitor');
+	for (const file of ['idvworks-site-risk-check.php', 'includes/class-idvworks-site-risk-check-page.php', 'includes/class-idvworks-site-risk-check-collector.php',
+		'includes/class-idvworks-site-risk-check-files.php', 'includes/class-idvworks-site-risk-check-texts.php', 'includes/class-idvworks-site-risk-check-mask.php']) {
+		const direct = await visitor.go(`/wp-content/plugins/idvworks-site-risk-check/${file}`);
 		check(direct.text === '' && direct.status === 200, `${file} opened directly says nothing`, `${direct.status} ${direct.text.slice(0, 80)}`);
 	}
 
@@ -175,7 +175,7 @@ async function test(stand) {
 	check(site.address.startsWith(url), 'address', site.address);
 	const plugins = Object.fromEntries(site.plugins.map((p) => [p.slug, p]));
 	check(plugins.akismet?.active === false && /^\d/.test(plugins.akismet.version), 'a switched off plugin is listed', JSON.stringify(plugins.akismet));
-	check(plugins['findrisk-check']?.active === true, 'an active plugin is listed');
+	check(plugins['idvworks-site-risk-check']?.active === true, 'an active plugin is listed');
 	check(plugins.hide?.kind === 'mu' && plugins.hide.version === '3.2', 'a must-use plugin is listed', JSON.stringify(plugins.hide));
 	const listed = sh(`${name}-cli`, 'cd /var/www/html && wp theme list --field=name', '33:33').trim().split(/\s+/).sort();
 	check(JSON.stringify(site.themes.map((t) => t.slug).sort()) === JSON.stringify(listed), 'all the themes', JSON.stringify(site.themes.map((t) => t.slug)));
@@ -218,16 +218,16 @@ async function test(stand) {
 	console.log(`  ${Object.keys(core).length} files, ${Math.round(JSON.stringify(got).length / 1024)} KB, WordPress ${real}`);
 
 	// --- it leaves nothing ---
-	const options = () => sql(`SELECT option_name FROM ${db}.wp_options WHERE option_name LIKE '%findrisk%'; SELECT meta_key FROM ${db}.wp_usermeta WHERE meta_key LIKE '%findrisk%'; SHOW TABLES FROM ${db} LIKE '%findrisk%';`).trim();
+	const options = () => sql(`SELECT option_name FROM ${db}.wp_options WHERE option_name LIKE '%findrisk%' OR option_name LIKE '%idvworks%'; SELECT meta_key FROM ${db}.wp_usermeta WHERE meta_key LIKE '%findrisk%' OR meta_key LIKE '%idvworks%'; SHOW TABLES FROM ${db} LIKE '%findrisk%'; SHOW TABLES FROM ${db} LIKE '%idvworks%';`).trim();
 	check(options() === '', 'no option, user setting or table of ours', options());
-	check(!/findrisk/.test(sql(`SELECT option_value FROM ${db}.wp_options WHERE option_name = 'cron'`)), 'no scheduled task of ours');
+	check(!/findrisk|idvworks/.test(sql(`SELECT option_value FROM ${db}.wp_options WHERE option_name = 'cron'`)), 'no scheduled task of ours');
 }
 
 /** What the source itself must not contain, whatever the stands say. */
 function source() {
 	const files = [];
 	const walk = (dir) => readdirSync(dir).forEach((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : files.push(join(dir, name))));
-	walk(join(ROOT, 'findrisk-check'));
+	walk(join(ROOT, 'idvworks-site-risk-check'));
 	const forbidden = /\b(wp_remote_\w+|wp_safe_remote_\w+|curl_\w+|fsockopen|stream_socket_client|fopen|file_put_contents|fwrite|unlink|rename|copy|mkdir|chmod|touch|exec|shell_exec|system|passthru|proc_open|eval|unserialize|base64_decode|update_option|add_option|delete_option|update_site_option|set_transient|set_site_transient|update_user_meta|wp_schedule_event|wp_schedule_single_event|wp_insert_\w+|wp_update_\w+|wp_delete_\w+|wp_get_themes|wp_upload_dir|register_rest_route|wp_ajax_nopriv_\w+|register_activation_hook)\s*[(']/;
 	for (const file of files.filter((f) => !f.endsWith('.mo'))) {
 		const text = readFileSync(file, 'utf8');
@@ -252,7 +252,7 @@ function source() {
 		check(false, 'the translations', error.stdout + error.stderr);
 	}
 	// What WordPress.org asks of the readme.
-	const readme = readFileSync(join(ROOT, 'findrisk-check/readme.txt'), 'utf8');
+	const readme = readFileSync(join(ROOT, 'idvworks-site-risk-check/readme.txt'), 'utf8');
 	const head = readme.slice(0, readme.indexOf('== Description'));
 	const short = head.trim().split('\n').pop();
 	check(short.length > 40 && short.length <= 150, 'the short description is at most 150 characters', String(short.length));
@@ -260,20 +260,20 @@ function source() {
 	for (const field of ['Contributors', 'Requires at least', 'Tested up to', 'Requires PHP', 'Stable tag', 'License']) {
 		check(new RegExp(`^${field}: \\S`, 'm').test(head), `the readme names: ${field}`);
 	}
-	const header = readFileSync(join(ROOT, 'findrisk-check/findrisk-check.php'), 'utf8');
+	const header = readFileSync(join(ROOT, 'idvworks-site-risk-check/idvworks-site-risk-check.php'), 'utf8');
 	for (const field of ['Requires at least', 'Requires PHP', 'License', 'License URI']) {
 		const [a, b] = [head.match(new RegExp(`^${field}: (.+)$`, 'm'))[1], header.match(new RegExp(`^ \\* ${field}: +(.+)$`, 'm'))[1]];
 		check(a === b, `"${field}" is the same in the readme and in the plugin`, `${a} | ${b}`);
 	}
-	check(/^ \* Text Domain: +findrisk-check$/m.test(header) && /^ \* Domain Path: +\/languages$/m.test(header), 'where the translations are');
+	check(/^ \* Text Domain: +idvworks-site-risk-check$/m.test(header) && /^ \* Domain Path: +\/languages$/m.test(header), 'where the translations are');
 	// Every host the plugin knows is told about.
 	const services = readme.slice(readme.indexOf('== External services'), readme.indexOf('== Installation'));
 	for (const address of addresses) check(services.includes(new URL(address).host), `the readme tells about ${address}`);
 	for (const link of ['https://wordpress.org/about/privacy/', 'https://findrisk.com.ua/en/terms']) check(services.includes(link), `the readme links to ${link}`);
 	const versions = [
-		readFileSync(join(ROOT, 'findrisk-check/findrisk-check.php'), 'utf8').match(/Version:\s+(\S+)/)[1],
-		readFileSync(join(ROOT, 'findrisk-check/findrisk-check.php'), 'utf8').match(/FINDRISK_CHECK_VERSION', '([^']+)'/)[1],
-		readFileSync(join(ROOT, 'findrisk-check/readme.txt'), 'utf8').match(/Stable tag:\s+(\S+)/)[1],
+		readFileSync(join(ROOT, 'idvworks-site-risk-check/idvworks-site-risk-check.php'), 'utf8').match(/Version:\s+(\S+)/)[1],
+		readFileSync(join(ROOT, 'idvworks-site-risk-check/idvworks-site-risk-check.php'), 'utf8').match(/IDVWORKS_SITE_RISK_CHECK_VERSION', '([^']+)'/)[1],
+		readFileSync(join(ROOT, 'idvworks-site-risk-check/readme.txt'), 'utf8').match(/Stable tag:\s+(\S+)/)[1],
 	];
 	check(new Set(versions).size === 1, 'one version everywhere', versions.join(' '));
 }

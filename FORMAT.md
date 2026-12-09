@@ -1,6 +1,6 @@
-# The data of FindRisk Check, format 1
+# The data of IDV-Works Site Risk Check, format 1
 
-This is what the plugin shows under "Show all the data", saves as `findrisk-check.json`, and sends when asked to. It is
+This is what the plugin shows under "Show all the data", saves as `idvworks-site-risk-check.json`, and sends when asked to. It is
 one JSON object in UTF-8. What the plugin concludes from it (the list of problems) is **not** part of it.
 
 `format` changes only when a reader of format 1 could no longer read the data. New fields may appear without that, so

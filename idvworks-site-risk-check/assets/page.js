@@ -2,9 +2,9 @@
 ( function () {
 	'use strict';
 
-	var config = window.findriskCheck;
-	var root = document.querySelector( '[data-findrisk-check]' );
-	var checks = window.findriskChecks;
+	var config = window.idvworksSiteRiskCheck;
+	var root = document.querySelector( '[data-idvworks-site-risk-check]' );
+	var checks = window.idvworksSiteRiskChecks;
 	if ( ! config || ! root || ! checks ) {
 		return;
 	}
@@ -15,12 +15,12 @@
 	};
 	var collectButton = find( '[data-collect]' );
 	var form = find( '[data-send]' );
-	var code = find( '#findrisk-code' );
+	var code = find( '#idvworks-code' );
 
 	// The text that is shown and the text that is sent are one and the same string.
 	var payload = null;
 
-	// Files that say nothing ("Silence is golden") the uploads' list keeps (FindRisk_Check_Files::MAX_SILENT).
+	// Files that say nothing ("Silence is golden") the uploads' list keeps (Idvworks_Site_Risk_Check_Files::MAX_SILENT).
 	var MAX_SILENT = 500;
 
 	// Cyrillic letters that look like the Latin ones of the code (its letters are Latin capitals and digits). Written
@@ -52,17 +52,17 @@
 	function say( place, text, kind ) {
 		var message = find( place );
 		message.textContent = text;
-		message.className = 'findrisk-message' + ( kind ? ' is-' + kind : '' );
+		message.className = 'idvworks-message' + ( kind ? ' is-' + kind : '' );
 	}
 
 	function ask( part, seen, after, found ) {
 		var body = new FormData();
-		body.append( 'action', 'findrisk_check' );
+		body.append( 'action', 'idvworks_site_risk_check' );
 		body.append( 'nonce', config.nonce );
 		body.append( 'part', part );
 		body.append( 'seen', String( seen ) );
 		body.append( 'after', after || '' );
-		// Files with code listed so far: the limit of the list is of the whole walk (FindRisk_Check_Files::uploads).
+		// Files with code listed so far: the limit of the list is of the whole walk (Idvworks_Site_Risk_Check_Files::uploads).
 		body.append( 'found', String( found || 0 ) );
 		return fetch( config.ajax, { method: 'POST', credentials: 'same-origin', body: body } )
 			.then( function ( answer ) {
@@ -215,7 +215,7 @@
 		var title = document.createElement( 'strong' );
 		var tip = document.createElement( 'p' );
 		var list = document.createElement( 'ul' );
-		badge.className = 'findrisk-badge is-' + level;
+		badge.className = 'idvworks-badge is-' + level;
 		badge.textContent = texts[ 'sev_' + level ];
 		title.textContent = words[ 0 ];
 		tip.textContent = words[ 1 ];

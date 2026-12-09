@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <title>FindRisk Check</title>
+  <title>IDV-Works Site Risk Check</title>
   <rect width="256" height="256" fill="#0e7490"/>
   <g transform="translate(128 128) scale(0.8) translate(-127 -128)">
     <path fill="#ffffff" d="M50 28 H184 A20 20 0 0 1 204 48 V88 H110 V228 H50 Z"/>

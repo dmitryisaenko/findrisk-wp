@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       FindRisk Check
+ * Plugin Name:       IDV-Works Site Risk Check
  * Plugin URI:        https://findrisk.com.ua/en/plugin
  * Description:       Checks your WordPress from the inside and shows what is worth fixing: changed files, old PHP, risky settings. Reads only, changes nothing.
- * Version:           0.2.7
+ * Version:           0.3.0
  * Requires at least: 5.0
  * Requires PHP:      7.0
- * Author:            FindRisk
- * Author URI:        https://findrisk.com.ua/
+ * Author:            IDV-Works
+ * Author URI:        https://idvworks.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       findrisk-check
+ * Text Domain:       idvworks-site-risk-check
  * Domain Path:       /languages
  *
  * What this plugin promises, and what the tests in tests/ hold it to:
@@ -20,7 +20,7 @@
  *  - it opens no public address: everything is behind the administrator's capability and a nonce;
  *  - it does not run on the pages visitors see.
  *
- * @package FindRisk_Check
+ * @package Idvworks_Site_Risk_Check
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,13 +32,13 @@ if ( ! is_admin() ) {
 	return;
 }
 
-define( 'FINDRISK_CHECK_VERSION', '0.2.7' );
-define( 'FINDRISK_CHECK_FILE', __FILE__ );
+define( 'IDVWORKS_SITE_RISK_CHECK_VERSION', '0.3.0' );
+define( 'IDVWORKS_SITE_RISK_CHECK_FILE', __FILE__ );
 
-require_once __DIR__ . '/includes/class-findrisk-check-mask.php';
-require_once __DIR__ . '/includes/class-findrisk-check-files.php';
-require_once __DIR__ . '/includes/class-findrisk-check-collector.php';
-require_once __DIR__ . '/includes/class-findrisk-check-texts.php';
-require_once __DIR__ . '/includes/class-findrisk-check-page.php';
+require_once __DIR__ . '/includes/class-idvworks-site-risk-check-mask.php';
+require_once __DIR__ . '/includes/class-idvworks-site-risk-check-files.php';
+require_once __DIR__ . '/includes/class-idvworks-site-risk-check-collector.php';
+require_once __DIR__ . '/includes/class-idvworks-site-risk-check-texts.php';
+require_once __DIR__ . '/includes/class-idvworks-site-risk-check-page.php';
 
-FindRisk_Check_Page::register();
+Idvworks_Site_Risk_Check_Page::register();

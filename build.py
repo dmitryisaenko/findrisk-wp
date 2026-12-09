@@ -1,7 +1,7 @@
 """Builds the archive the clients download, and prints its checksum.
 
-    python build.py                     -> dist/findrisk-check.zip
-    python build.py <folder>            -> <folder>/findrisk-check.zip (the site serves a copy of it)
+    python build.py                     -> dist/idvworks-site-risk-check.zip
+    python build.py <folder>            -> <folder>/idvworks-site-risk-check.zip (the site serves a copy of it)
 
 The same code always gives the same bytes - no file times, no compression, names in order, Unix line endings - so
 anybody can build it from this repository and compare the checksum published on findrisk.com.ua.
@@ -16,13 +16,13 @@ from pathlib import Path
 import lang
 
 HERE = Path(__file__).resolve().parent
-PLUGIN = HERE / "findrisk-check"
+PLUGIN = HERE / "idvworks-site-risk-check"
 OLDEST = (1980, 1, 1, 0, 0, 0)      # the oldest time a zip can hold
 KINDS = {".php", ".js", ".css", ".txt", ".po", ".mo"}
 
 
 def main() -> None:
-    target = (Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "dist") / "findrisk-check.zip"
+    target = (Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "dist") / "idvworks-site-risk-check.zip"
     target.parent.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in PLUGIN.rglob("*") if p.is_file())
     strange = [p for p in files if p.suffix not in KINDS]
@@ -33,10 +33,10 @@ def main() -> None:
     if behind:
         sys.exit("\n".join(behind))
 
-    main_file = (PLUGIN / "findrisk-check.php").read_text(encoding="utf-8")
+    main_file = (PLUGIN / "idvworks-site-risk-check.php").read_text(encoding="utf-8")
     versions = {
         re.search(r"^ \* Version:\s+(\S+)", main_file, re.M).group(1),
-        re.search(r"'FINDRISK_CHECK_VERSION', '([^']+)'", main_file).group(1),
+        re.search(r"'IDVWORKS_SITE_RISK_CHECK_VERSION', '([^']+)'", main_file).group(1),
         re.search(r"^Stable tag: (\S+)", (PLUGIN / "readme.txt").read_text(encoding="utf-8"), re.M).group(1),
     }
     if len(versions) != 1:

@@ -9,8 +9,8 @@ import vm from 'node:vm';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const sandbox = { window: {} };
-vm.runInNewContext(readFileSync(join(ROOT, 'findrisk-check/assets/checks.js'), 'utf8'), sandbox);
-const { judge, tables } = sandbox.window.findriskChecks;
+vm.runInNewContext(readFileSync(join(ROOT, 'idvworks-site-risk-check/assets/checks.js'), 'utf8'), sandbox);
+const { judge, tables } = sandbox.window.idvworksSiteRiskChecks;
 
 let failed = 0;
 const same = (got, expected, name) => {

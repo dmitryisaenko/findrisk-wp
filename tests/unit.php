@@ -39,18 +39,18 @@ function put( $name, $text = '<?php echo 1;' ) {
 	file_put_contents( $path, $text );
 }
 
-require $plugin . '/includes/class-findrisk-check-mask.php';
+require $plugin . '/includes/class-idvworks-site-risk-check-mask.php';
 
-same( 'd***o', FindRisk_Check_Mask::login( 'dmytro' ), 'mask' );
-same( 'a***n', FindRisk_Check_Mask::login( 'a-very-long-login-of-an-admin-n' ), 'mask hides the length' );
-same( 'Д***о', FindRisk_Check_Mask::login( 'Дмитро' ), 'mask of another alphabet' );
-same( 'b***', FindRisk_Check_Mask::login( 'bob' ), 'a short login is not shown almost whole' );
-same( 'b***', FindRisk_Check_Mask::login( 'b' ), 'one character' );
-same( '***', FindRisk_Check_Mask::login( '' ), 'empty' );
-same( '***', FindRisk_Check_Mask::login( "\xff\xfe" ), 'broken encoding' );
+same( 'd***o', Idvworks_Site_Risk_Check_Mask::login( 'dmytro' ), 'mask' );
+same( 'a***n', Idvworks_Site_Risk_Check_Mask::login( 'a-very-long-login-of-an-admin-n' ), 'mask hides the length' );
+same( 'Д***о', Idvworks_Site_Risk_Check_Mask::login( 'Дмитро' ), 'mask of another alphabet' );
+same( 'b***', Idvworks_Site_Risk_Check_Mask::login( 'bob' ), 'a short login is not shown almost whole' );
+same( 'b***', Idvworks_Site_Risk_Check_Mask::login( 'b' ), 'one character' );
+same( '***', Idvworks_Site_Risk_Check_Mask::login( '' ), 'empty' );
+same( '***', Idvworks_Site_Risk_Check_Mask::login( "\xff\xfe" ), 'broken encoding' );
 
 // The walk: a portion as small as possible, so every stop and every start is met.
-$source = file_get_contents( $plugin . '/includes/class-findrisk-check-files.php' );
+$source = file_get_contents( $plugin . '/includes/class-idvworks-site-risk-check-files.php' );
 $source = str_replace(
 	array( '<?php', 'const SECONDS = 4;', 'const AT_LEAST = 200;', 'const MAX_FOUND  = 500;', 'const MAX_SILENT = 500;', 'const MAX_CORE    = 20000;' ),
 	array( '', 'const SECONDS = 0;', 'const AT_LEAST = 3;', 'const MAX_FOUND  = 4;', 'const MAX_SILENT = 4;', 'const MAX_CORE    = 30;' ),
@@ -74,8 +74,8 @@ function whole_walk( $part, $take ) {
 	do {
 		// The uploads' walk gets how many files with code it listed so far, as page.js hands it back.
 		$data = 'uploads' === $part
-			? FindRisk_Check_Files::uploads( $seen, $after, $code )
-			: FindRisk_Check_Files::core( $seen, $after );
+			? Idvworks_Site_Risk_Check_Files::uploads( $seen, $after, $code )
+			: Idvworks_Site_Risk_Check_Files::core( $seen, $after );
 		foreach ( isset( $data['found'] ) ? $data['found'] : array() as $file ) {
 			$code += $file['empty'] ? 0 : 1;
 		}
@@ -139,7 +139,7 @@ same( true, $steps > 4, 'in many portions' );
 
 // A stop that is no name of this walk is the start, not "anywhere": never past wp-config.php, never outside.
 foreach ( array( '', 'not hex!', 'abc', bin2hex( '../outside/secret.php' ), bin2hex( "a\0b" ), bin2hex( '/etc/passwd' ) ) as $junk ) {
-	$first = FindRisk_Check_Files::core( 0, $junk );
+	$first = Idvworks_Site_Risk_Check_Files::core( 0, $junk );
 	same( true, isset( $first['files']['10.php'] ), 'a strange stop means the start: ' . var_export( $junk, true ) );
 }
 
@@ -311,10 +311,10 @@ put( 'x1.php', "<?php // Silence is golden.\nsystem( 'id' );" );
 put( 'x2.php', '<?php // ' . str_repeat( 'x', 3000 ) );
 put( 'x3.php', "Silence is golden." );
 put( 'x4.php', "<?php\n/* Silence */\n?>" );
-same( false, FindRisk_Check_Files::says_nothing( $root . '/x1.php' ), 'code after a comment' );
-same( false, FindRisk_Check_Files::says_nothing( $root . '/x2.php' ), 'too long to be silence' );
-same( false, FindRisk_Check_Files::says_nothing( $root . '/x3.php' ), 'text outside PHP' );
-same( true, FindRisk_Check_Files::says_nothing( $root . '/x4.php' ), 'closed tag' );
+same( false, Idvworks_Site_Risk_Check_Files::says_nothing( $root . '/x1.php' ), 'code after a comment' );
+same( false, Idvworks_Site_Risk_Check_Files::says_nothing( $root . '/x2.php' ), 'too long to be silence' );
+same( false, Idvworks_Site_Risk_Check_Files::says_nothing( $root . '/x3.php' ), 'text outside PHP' );
+same( true, Idvworks_Site_Risk_Check_Files::says_nothing( $root . '/x4.php' ), 'closed tag' );
 
 exec( 'rm -rf ' . escapeshellarg( $root ) );
 echo $failed ? "unit: $failed failed\n" : 'unit: ok (PHP ' . PHP_VERSION . ")\n";

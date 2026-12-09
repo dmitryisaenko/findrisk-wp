@@ -2,7 +2,7 @@
 /**
  * Reads files in portions: a slow hosting stops a request that takes too long.
  *
- * @package FindRisk_Check
+ * @package Idvworks_Site_Risk_Check
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * skipping whole folders before it unopened. A count alone would make every portion walk the uploads from their start
  * again to skip it: on a big media library a slow disk would run the whole check into the hosting's time limit.
  */
-final class FindRisk_Check_Files {
+final class Idvworks_Site_Risk_Check_Files {
 
 	const SECONDS = 4;
 

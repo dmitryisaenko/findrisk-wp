@@ -2,7 +2,7 @@
 /**
  * What the website is made of: versions and settings.
  *
- * @package FindRisk_Check
+ * @package Idvworks_Site_Risk_Check
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * WordPress' own helpers that would write are avoided on purpose: wp_get_themes() stores a transient, get_transient()
  * deletes an expired one, wp_upload_dir() creates a folder.
  */
-final class FindRisk_Check_Collector {
+final class Idvworks_Site_Risk_Check_Collector {
 
 	const FORMAT     = 1;
 	const MAX_ADMINS = 100;
@@ -28,7 +28,7 @@ final class FindRisk_Check_Collector {
 	public static function site() {
 		return array(
 			'format'    => self::FORMAT,
-			'plugin'    => FINDRISK_CHECK_VERSION,
+			'plugin'    => IDVWORKS_SITE_RISK_CHECK_VERSION,
 			'address'   => home_url( '/' ),
 			'collected' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 			'wordpress' => self::wordpress(),
@@ -245,7 +245,7 @@ final class FindRisk_Check_Collector {
 			$named = $named || in_array( strtolower( $user->user_login ), array( 'admin', 'administrator' ), true );
 			if ( count( $list ) < self::MAX_ADMINS ) {
 				$list[] = array(
-					'login'   => FindRisk_Check_Mask::login( $user->user_login ),
+					'login'   => Idvworks_Site_Risk_Check_Mask::login( $user->user_login ),
 					'created' => substr( (string) $user->user_registered, 0, 10 ),
 				);
 			}

@@ -14,7 +14,7 @@ let failed = true;
 try {
 	console.log(wp('wp plugin install plugin-check --activate').trim().split('\n').pop());
 	console.log('Plugin Check', wp('wp plugin get plugin-check --field=version').trim());
-	const found = wp('wp plugin check findrisk-check --format=csv --fields=file,line,type,code,message || true').trim();
+	const found = wp('wp plugin check idvworks-site-risk-check --format=csv --fields=file,line,type,code,message || true').trim();
 	// An answer that is neither a list nor the words of success means that nothing was checked.
 	const clean = /no errors found/i.test(found);
 	failed = !clean;

@@ -26,7 +26,7 @@ services:
       WORDPRESS_DB_NAME: wp_old
     volumes:
       - old_html:/var/www/html
-      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./idvworks-site-risk-check:/var/www/html/wp-content/plugins/idvworks-site-risk-check:ro
       - ./tests:/tests:ro
     ports: ["127.0.0.1:8091:80"]
 
@@ -39,7 +39,7 @@ services:
       HOME: /tmp
     volumes:
       - old_html:/var/www/html
-      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./idvworks-site-risk-check:/var/www/html/wp-content/plugins/idvworks-site-risk-check:ro
     entrypoint: ["sleep", "infinity"]
 
   new:
@@ -52,7 +52,7 @@ services:
       WORDPRESS_DB_NAME: wp_new
     volumes:
       - new_html:/var/www/html
-      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./idvworks-site-risk-check:/var/www/html/wp-content/plugins/idvworks-site-risk-check:ro
       - ./tests:/tests:ro
     ports: ["127.0.0.1:8092:80"]
 
@@ -65,7 +65,7 @@ services:
       HOME: /tmp
     volumes:
       - new_html:/var/www/html
-      - ./findrisk-check:/var/www/html/wp-content/plugins/findrisk-check:ro
+      - ./idvworks-site-risk-check:/var/www/html/wp-content/plugins/idvworks-site-risk-check:ro
     entrypoint: ["sleep", "infinity"]
 
 volumes:

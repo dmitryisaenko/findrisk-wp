@@ -84,12 +84,12 @@ try {
 		await js(`document.querySelector('#user_login').value = 'admin'; document.querySelector('#user_pass').value = 'admin-pass'; document.querySelector('#loginform').submit()`);
 		await sleep(1500);
 		await go(`${base}/wp-admin/plugins.php`);
-		check(await js(`!!document.querySelector('a[href*="tools.php?page=findrisk-check"]')`), 'a link in the list of plugins');
+		check(await js(`!!document.querySelector('a[href*="tools.php?page=idvworks-site-risk-check"]')`), 'a link in the list of plugins');
 		for (const locale of ['uk', 'en_US']) {
 			execFileSync('docker', ['compose', '-f', 'docker-compose.test.yml', 'exec', '-T', '-u', '33:33', `${name}-cli`, 'sh', '-c',
 				`cd /var/www/html && wp user meta update admin locale ${locale}`],
 				{ cwd: dirname(dirname(fileURLToPath(import.meta.url))), env: { ...process.env, MSYS_NO_PATHCONV: '1' }, stdio: 'ignore' });
-			await go(`${base}/wp-admin/tools.php?page=findrisk-check`);
+			await go(`${base}/wp-admin/tools.php?page=idvworks-site-risk-check`);
 			complaints.length = 0;
 			const text = (selector) => js(`document.querySelector(${JSON.stringify(selector)}).textContent`);
 			const button = await text('[data-collect]');
@@ -113,7 +113,7 @@ try {
 				await until('the data', `!document.querySelector('[data-collect]').disabled && document.querySelector('[data-collect-message]').className.includes('is-')`);
 			};
 			check(await js(`window.asked.length`) === 0, 'nobody is asked before the button');
-			check(await js(`[...document.querySelectorAll('[data-findrisk-check] a[href^="https://findrisk.com.ua"]')].some((l) => l.offsetParent !== null)`), 'a link to us is in sight before the check');
+			check(await js(`[...document.querySelectorAll('[data-idvworks-site-risk-check] a[href^="https://findrisk.com.ua"]')].some((l) => l.offsetParent !== null)`), 'a link to us is in sight before the check');
 			await collect();
 			check((await js(`document.querySelector('[data-collect-message]').className`)).includes('is-ok'), 'collected', await text('[data-collect-message]'));
 			check(await js(`window.sent.length`) === 0, 'nothing is sent by collecting');
@@ -124,7 +124,7 @@ try {
 			const asked = await js(`window.asked.map(({ url, options }) => ({ url, credentials: options.credentials, referrerPolicy: options.referrerPolicy, body: options.body ?? null, method: options.method ?? 'GET' }))`);
 			check(asked.length >= 1 && asked.every((a) => /^https:\/\/api\.wordpress\.org\/core\/checksums\/1\.0\/\?version=[0-9.]+&locale=[A-Za-z_]+$/.test(a.url) && a.credentials === 'omit'
 				&& a.referrerPolicy === 'no-referrer' && a.body === null && a.method === 'GET'), 'WordPress.org is told the version and the language, nothing else', JSON.stringify(asked));
-			const problems = () => js(`[...document.querySelectorAll('[data-problems] > li')].map((li) => [li.dataset.problem, li.querySelector('.findrisk-badge').className.split('is-')[1], [...li.querySelectorAll('ul li')].map((e) => e.textContent)])`);
+			const problems = () => js(`[...document.querySelectorAll('[data-problems] > li')].map((li) => [li.dataset.problem, li.querySelector('.idvworks-badge').className.split('is-')[1], [...li.querySelectorAll('ul li')].map((e) => e.textContent)])`);
 			const found = await problems();
 			const byId = Object.fromEntries(found.map(([id, level, items]) => [id, { level, items }]));
 			check(JSON.stringify(byId['core-changed']) === '{"level":"high","items":["wp-admin/about.php"]}', 'the changed file', JSON.stringify(byId['core-changed']));
@@ -138,9 +138,9 @@ try {
 			check((await text('[data-found]')).includes(String(found.length)), 'how many', await text('[data-found]'));
 			check(await text('[data-unknown]') === '', 'everything was checked', await text('[data-unknown]'));
 			check((await text('[data-fine]')).includes(locale === 'uk' ? 'реєстрація' : 'registration'), 'what is all right', await text('[data-fine]'));
-			check(!(await js(`document.querySelector('[data-findrisk-check]').innerText`)).includes('undefined'), 'no word is missing');
+			check(!(await js(`document.querySelector('[data-idvworks-site-risk-check]').innerText`)).includes('undefined'), 'no word is missing');
 			check(!raw.includes('"problems"') && !raw.includes('core-changed'), 'what was found is not in what is sent');
-			const links = await js(`[...document.querySelectorAll('[data-findrisk-check] a[target]')].map((a) => a.href + ' ' + a.rel)`);
+			const links = await js(`[...document.querySelectorAll('[data-idvworks-site-risk-check] a[target]')].map((a) => a.href + ' ' + a.rel)`);
 			check(JSON.stringify(links) === JSON.stringify(locale === 'uk'
 				? ['https://findrisk.com.ua/ noopener noreferrer', 'https://findrisk.com.ua/cabinet noopener noreferrer', 'https://findrisk.com.ua/ noopener noreferrer', 'https://findrisk.com.ua/terms noopener noreferrer']
 				: ['https://findrisk.com.ua/en noopener noreferrer', 'https://findrisk.com.ua/cabinet noopener noreferrer', 'https://findrisk.com.ua/en noopener noreferrer', 'https://findrisk.com.ua/en/terms noopener noreferrer']), 'the links', JSON.stringify(links));
@@ -163,15 +163,15 @@ try {
 			}
 			// A translation may put the numbers in another order.
 			const off = site.plugins.filter((p) => !p.active).length;
-			await js(`window.sums = null; window.words = window.findriskCheck.texts.switched_off; window.findriskCheck.texts.switched_off = '[%2$s of %1$s]'; 0`);
+			await js(`window.sums = null; window.words = window.idvworksSiteRiskCheck.texts.switched_off; window.idvworksSiteRiskCheck.texts.switched_off = '[%2$s of %1$s]'; 0`);
 			await collect();
 			check(off > 0 && off < site.plugins.length && (await text('[data-summary]')).includes(`[${off} of ${site.plugins.length}]`), 'numbers in another order', await text('[data-summary]'));
-			await js(`window.findriskCheck.texts.switched_off = window.words; 0`);
+			await js(`window.idvworksSiteRiskCheck.texts.switched_off = window.words; 0`);
 			await collect();
 			const again = await text('[data-raw]');
 
 			const press = async (answer) => {
-				await js(`window.answer = ${answer}; document.querySelector('#findrisk-code').value = '  CODE-1  '; document.querySelector('[data-send] [type=submit]').click()`);
+				await js(`window.answer = ${answer}; document.querySelector('#idvworks-code').value = '  CODE-1  '; document.querySelector('[data-send] [type=submit]').click()`);
 				await until('an answer', `!document.querySelector('[data-send] [type=submit]').disabled && document.querySelector('[data-send-message]').className.includes('is-')`);
 				return text('[data-send-message]');
 			};
@@ -185,7 +185,7 @@ try {
 			await press(200);
 			check((await js(`document.querySelector('[data-send-message]').className`)).includes('is-ok'), 'sent');
 			check(await js(`document.querySelector('[data-done]').offsetParent !== null`), 'then it says it may be deleted');
-			check(await js(`document.querySelector('#findrisk-code').value`) === '', 'the code does not stay on the page');
+			check(await js(`document.querySelector('#idvworks-code').value`) === '', 'the code does not stay on the page');
 			const last = await js(`(({ url, options }) => ({ url, headers: options.headers, body: options.body, credentials: options.credentials, referrerPolicy: options.referrerPolicy }))(window.sent.at(-1))`);
 			check(last.body === again, 'exactly what was shown is sent');
 			check(last.url === 'https://findrisk.com.ua/api/inside' && last.headers['X-FindRisk-Code'] === 'CODE-1', 'the address and the code', JSON.stringify(last.headers));

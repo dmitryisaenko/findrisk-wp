@@ -1,23 +1,23 @@
-.findrisk-check {
+.idvworks-site-risk-check {
 	max-width: 960px;
 }
 
-.findrisk-check [hidden] {
+.idvworks-site-risk-check [hidden] {
 	display: none;
 }
 
-.findrisk-lead {
+.idvworks-lead {
 	max-width: 70ch;
 	font-size: 15px;
 }
 
-.findrisk-columns {
+.idvworks-columns {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 	gap: 16px;
 }
 
-.findrisk-card {
+.idvworks-card {
 	margin: 16px 0 0;
 	padding: 4px 20px 12px;
 	border: 1px solid #c3c4c7;
@@ -25,47 +25,47 @@
 	background: #fff;
 }
 
-.findrisk-card ul {
+.idvworks-card ul {
 	margin-left: 18px;
 	list-style: disc;
 }
 
-.findrisk-message {
+.idvworks-message {
 	min-height: 1.5em;
 	font-weight: 600;
 }
 
-.findrisk-message.is-ok {
+.idvworks-message.is-ok {
 	color: #0e7490;
 }
 
-.findrisk-message.is-error {
+.idvworks-message.is-error {
 	color: #b91c1c;
 }
 
-.findrisk-summary th {
+.idvworks-summary th {
 	width: 30%;
 	font-weight: 600;
 	text-align: left;
 	vertical-align: top;
 }
 
-.findrisk-summary ul {
+.idvworks-summary ul {
 	max-height: 220px;
 	list-style: disc;
 	margin-bottom: 0;
 	overflow-y: auto;
 }
 
-.findrisk-check details {
+.idvworks-site-risk-check details {
 	margin-top: 12px;
 }
 
-.findrisk-check summary {
+.idvworks-site-risk-check summary {
 	cursor: pointer;
 }
 
-.findrisk-check pre {
+.idvworks-site-risk-check pre {
 	max-height: 400px;
 	overflow: auto;
 	padding: 12px;
@@ -74,50 +74,50 @@
 	word-break: break-all;
 }
 
-.findrisk-check input[type="text"] {
+.idvworks-site-risk-check input[type="text"] {
 	box-sizing: border-box;
 	width: 25em;
 	max-width: 100%;
 }
 
-.findrisk-check label {
+.idvworks-site-risk-check label {
 	display: block;
 	margin-bottom: 4px;
 	font-weight: 600;
 }
 
-.findrisk-found {
+.idvworks-found {
 	font-size: 15px;
 	font-weight: 600;
 }
 
-.findrisk-card ul.findrisk-problems {
+.idvworks-card ul.idvworks-problems {
 	margin: 0;
 	list-style: none;
 }
 
-.findrisk-problems > li {
+.idvworks-problems > li {
 	margin: 0;
 	padding: 12px 0;
 	border-top: 1px solid #dcdcde;
 }
 
-.findrisk-problems p {
+.idvworks-problems p {
 	margin: 4px 0;
 }
 
-.findrisk-problems ul {
+.idvworks-problems ul {
 	max-height: 160px;
 	margin-bottom: 0;
 	overflow-y: auto;
 	overflow-wrap: anywhere;
 }
 
-.findrisk-problems ul li {
+.idvworks-problems ul li {
 	margin: 0;
 }
 
-.findrisk-badge {
+.idvworks-badge {
 	display: inline-block;
 	margin-right: 8px;
 	padding: 0 8px;
@@ -128,14 +128,14 @@
 	white-space: nowrap;
 }
 
-.findrisk-badge.is-high {
+.idvworks-badge.is-high {
 	background: #b91c1c;
 }
 
-.findrisk-badge.is-medium {
+.idvworks-badge.is-medium {
 	background: #92400e;
 }
 
-.findrisk-badge.is-low {
+.idvworks-badge.is-low {
 	background: #50575e;
 }

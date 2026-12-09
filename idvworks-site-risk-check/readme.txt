@@ -1,10 +1,10 @@
-=== FindRisk Check ===
+=== IDV-Works Site Risk Check ===
 Contributors: idvworks
 Tags: security, security audit, file integrity, checksums, site health
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 0.2.7
+Stable tag: 0.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Looks at your WordPress from the inside and shows what is worth fixing: changed 
 
 == Description ==
 
-FindRisk Check looks at your website when you press the button and shows the problems it found, the most urgent first. Every problem comes with one line on what to do. No account is needed.
+IDV-Works Site Risk Check looks at your website when you press the button and shows the problems it found, the most urgent first. Every problem comes with one line on what to do. No account is needed.
 
 = What it checks =
 
@@ -77,7 +77,7 @@ FindRisk (findrisk.com.ua) adds the data to the report you ordered there.
 == Installation ==
 
 1. Install the plugin and activate it.
-2. Open Tools, FindRisk Check.
+2. Open Tools, Site Risk Check.
 3. Press "Check" and keep the page open until it is done.
 
 == Frequently Asked Questions ==
@@ -109,6 +109,9 @@ Yes. Nothing stays on the website.
 3. Sending the data to a FindRisk report with a one-time code. Without a code nothing is sent.
 
 == Changelog ==
+
+= 0.3.0 =
+* New name: IDV-Works Site Risk Check.
 
 = 0.2.7 =
 * The WordPress version is read from the text of wp-includes/version.php, the file is no longer included.
