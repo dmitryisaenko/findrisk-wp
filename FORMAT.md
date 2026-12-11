@@ -74,7 +74,7 @@ is kept as `null`, an unknown version.
 | `debug_log` | `WP_DEBUG_LOG` is on. The path of the log is not collected |
 | `debug_log_file` | There is a file `wp-content/debug.log` |
 | `file_editor_off` | `DISALLOW_FILE_EDIT` or `DISALLOW_FILE_MODS` is on |
-| `updates_off` | `AUTOMATIC_UPDATER_DISABLED` or `DISALLOW_FILE_MODS` is on |
+| `updates_off` | WordPress would not install its own minor (security) releases: asked as WordPress asks it - file changes not allowed (`DISALLOW_FILE_MODS`, the `file_mod_allowed` filter), the `automatic_updater_disabled` filter with `AUTOMATIC_UPDATER_DISABLED`, then the minor releases (`WP_AUTO_UPDATE_CORE`, the `auto_update_core_minor` option, the `allow_minor_auto_core_updates` filter) |
 | `anyone_can_register` | Open registration |
 | `new_user_role` | The role a new user gets |
 | `https` | The address of the home page begins with `https://` |
@@ -92,8 +92,9 @@ is kept as `null`, an unknown version.
 ## Files
 
 `core_files.files` holds the PHP files of the root folder and every file of `wp-admin` and `wp-includes`: name and MD5 of
-the content. `null` instead of MD5: the file is there but was not read (no rights, or bigger than 64 MB). It is **not** a
-changed file. `wp-config.php` is never read, and links of the file system are not followed.
+the content. `null` instead of MD5: the file is there but was not read (no rights, or bigger than 64 MB, or a copy of
+`wp-config.php` such as `wp-config-old.php` or `wp-config.phps` - named, never read). It is **not** a changed file.
+`wp-config.php` is never read, and links of the file system are not followed.
 
 `uploads_php.files` holds names of PHP files in the uploads folder (`.php`, `.php5`, `.phtml`, `.phps`, `.pht`,
 `.phar`). `empty`: there is no code in the file, only comments. The content of the files is not collected.

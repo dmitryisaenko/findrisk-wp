@@ -3,7 +3,7 @@
  * Plugin Name:       IDV-Works Site Risk Check
  * Plugin URI:        https://findrisk.com.ua/en/plugin
  * Description:       Checks your WordPress from the inside and shows what is worth fixing: changed files, old PHP, risky settings. Reads only, changes nothing.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 5.0
  * Requires PHP:      7.0
  * Author:            IDV-Works
@@ -32,7 +32,7 @@ if ( ! is_admin() ) {
 	return;
 }
 
-define( 'IDVWORKS_SITE_RISK_CHECK_VERSION', '0.3.0' );
+define( 'IDVWORKS_SITE_RISK_CHECK_VERSION', '0.3.1' );
 define( 'IDVWORKS_SITE_RISK_CHECK_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-idvworks-site-risk-check-mask.php';

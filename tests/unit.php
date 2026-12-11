@@ -275,6 +275,8 @@ same( false, $cut, 'no uploads folder at all: nothing to find, a whole walk' );
 
 // A copy of wp-config.php holds the same passwords: named, never read; WordPress' sample is read.
 put( 'site/wp-config-old.php', '<?php define( "DB_PASSWORD", "secret" );' );
+put( 'site/wp-config.phps', '<?php define( "DB_PASSWORD", "secret" );' );
+put( 'site/WP-CONFIG-backup.phtml', '<?php define( "DB_PASSWORD", "secret" );' );
 put( 'site/wp-config-sample.php', 'sample' );
 $all = array();
 whole_walk(
@@ -284,8 +286,12 @@ whole_walk(
 	}
 );
 same( true, array_key_exists( 'wp-config-old.php', $all ) && null === $all['wp-config-old.php'], 'a copy of wp-config.php is named, its sum not taken' );
+same( true, array_key_exists( 'wp-config.phps', $all ) && null === $all['wp-config.phps'], 'a copy with another PHP extension is named, its sum not taken' );
+same( true, array_key_exists( 'WP-CONFIG-backup.phtml', $all ) && null === $all['WP-CONFIG-backup.phtml'], 'a copy in capitals is named, its sum not taken' );
 same( md5( 'sample' ), isset( $all['wp-config-sample.php'] ) ? $all['wp-config-sample.php'] : null, 'the sample is compared as any file of WordPress' );
 unlink( $root . '/site/wp-config-old.php' );
+unlink( $root . '/site/wp-config.phps' );
+unlink( $root . '/site/WP-CONFIG-backup.phtml' );
 unlink( $root . '/site/wp-config-sample.php' );
 
 // A folder inside the uploads that cannot be opened (another user's on a shared hosting, 0700): it was

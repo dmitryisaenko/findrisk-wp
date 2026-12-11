@@ -67,7 +67,8 @@ final class Idvworks_Site_Risk_Check_Files {
 			function ( $relative, $path ) use ( &$files ) {
 				// A copy of wp-config.php (wp-config-old.php, wp-config-backup.php) holds the same passwords: named as an
 				// extra file, never read. WordPress' own sample is compared as any file of it.
-				if ( preg_match( '/^wp-config.*\.php\d?$/i', $relative ) && 'wp-config-sample.php' !== $relative ) {
+				// Every PHP extension the walk takes (wp-config.phps, .phtml, .pht, .phar too), not .php alone.
+				if ( 0 === stripos( $relative, 'wp-config' ) && false === strpos( $relative, '/' ) && 0 !== strcasecmp( $relative, 'wp-config-sample.php' ) ) {
 					$files[ self::name( $relative ) ] = null;
 					return;
 				}

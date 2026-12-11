@@ -186,6 +186,20 @@ async function test(stand) {
 	check(site.settings.debug === false && site.settings.updates_off === true && site.settings.file_editor_off === false
 		&& site.settings.anyone_can_register === false && site.settings.new_user_role === 'subscriber', 'settings', JSON.stringify(site.settings));
 
+	// Updates off, asked in WordPress' own order: another plugin's "on" does not hide what still stops them.
+	const updates = [
+		['automatic_updater_disabled', '__return_false', [], false],
+		['automatic_updater_disabled', '__return_false', ['allow_minor_auto_core_updates'], true],
+		['automatic_updater_disabled', '__return_false', ['file_mod_allowed'], true],
+	];
+	for (const [on, value, offs, expected] of updates) {
+		const lines = [`add_filter("${on}", "${value}", 99);`, ...offs.map((f) => `add_filter("${f}", "__return_false", 99);`)];
+		sh(name, `printf '<?php\\n${lines.join('\\n')}\\n' > /var/www/html/wp-content/mu-plugins/updates.php && chown 33:33 /var/www/html/wp-content/mu-plugins/updates.php`);
+		const said = JSON.parse((await admin.part(nonce, 'site')).text).data.settings.updates_off;
+		check(said === expected, `updates off with ${[on, ...offs].join(' + ')}`, String(said));
+	}
+	sh(name, 'rm -f /var/www/html/wp-content/mu-plugins/updates.php');
+
 	// --- FORMAT.md describes it ---
 	const described = JSON.parse(readFileSync(join(ROOT, 'FORMAT.md'), 'utf8').match(/```json\n([\s\S]+?)```/)[1]);
 	const names = (value) => (Array.isArray(value) ? names(value[0]) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map((k) => [k, names(value[k])])) : 0);

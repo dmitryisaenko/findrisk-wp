@@ -212,17 +212,32 @@ final class Idvworks_Site_Risk_Check_Collector {
 	}
 
 	/**
-	 * WordPress does not update itself, security releases included. WP_AUTO_UPDATE_CORE set to false (a
-	 * common way to stop even the security ones) and the `automatic_updater_disabled` filter count as well.
+	 * WordPress does not install even its own security releases by itself. Asked in the order WordPress asks it:
+	 * WP_Automatic_Updater::is_disabled() (file changes allowed at all, then the `automatic_updater_disabled` filter
+	 * with AUTOMATIC_UPDATER_DISABLED), then Core_Upgrader::should_update_to_version() for the minor releases (the
+	 * `auto_update_core_minor` option, WP_AUTO_UPDATE_CORE, the `allow_minor_auto_core_updates` filter). A filter of
+	 * another plugin that says "on" does not hide a DISALLOW_FILE_MODS that keeps WordPress from writing.
 	 *
 	 * @return bool
 	 */
 	private static function updates_off() {
-		$off = self::constant_on( 'AUTOMATIC_UPDATER_DISABLED' ) || self::constant_on( 'DISALLOW_FILE_MODS' )
-			|| ( defined( 'WP_AUTO_UPDATE_CORE' ) && false === WP_AUTO_UPDATE_CORE );
+		if ( function_exists( 'wp_is_file_mod_allowed' ) ? ! wp_is_file_mod_allowed( 'automatic_updater' ) : self::constant_on( 'DISALLOW_FILE_MODS' ) ) {
+			return true;
+		}
+		if ( apply_filters( 'automatic_updater_disabled', self::constant_on( 'AUTOMATIC_UPDATER_DISABLED' ) ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			return true;
+		}
 
-		// The same filter WordPress itself asks (WP_Automatic_Updater::is_disabled), with what the constants say.
-		return (bool) apply_filters( 'automatic_updater_disabled', $off ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$minor = 'enabled' === get_site_option( 'auto_update_core_minor', 'enabled' );
+		if ( defined( 'WP_AUTO_UPDATE_CORE' ) ) {
+			if ( false === WP_AUTO_UPDATE_CORE ) {
+				$minor = false;
+			} elseif ( true === WP_AUTO_UPDATE_CORE || in_array( WP_AUTO_UPDATE_CORE, array( 'minor', 'beta', 'rc', 'development', 'branch-development' ), true ) ) {
+				$minor = true;
+			}
+		}
+
+		return ! apply_filters( 'allow_minor_auto_core_updates', $minor ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
 
 	/**

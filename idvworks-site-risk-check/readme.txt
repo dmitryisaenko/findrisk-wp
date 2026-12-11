@@ -4,7 +4,7 @@ Tags: security, security audit, file integrity, checksums, site health
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,10 @@ Yes. Nothing stays on the website.
 3. Sending the data to a FindRisk report with a one-time code. Without a code nothing is sent.
 
 == Changelog ==
+
+= 0.3.1 =
+* Automatic updates are judged the way WordPress itself decides them: file changes not allowed, a filter of another plugin, or minor releases switched off are all noticed.
+* A copy of wp-config.php with any PHP extension (.phps, .phtml and others) is named, never read.
 
 = 0.3.0 =
 * New name: IDV-Works Site Risk Check.
