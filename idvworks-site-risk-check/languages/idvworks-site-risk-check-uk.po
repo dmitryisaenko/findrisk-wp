@@ -239,7 +239,7 @@ msgid "Anyone can register and gets more rights than they should"
 msgstr "Будь-хто може зареєструватися і отримати зайві права"
 
 msgid "Turn open registration off, or give new users the \"Subscriber\" role."
-msgstr "Вимкніть вільну реєстрацію або дайте новим користувачам роль «Підписник»."
+msgstr "Вимкніть відкриту реєстрацію або призначте новим користувачам роль «Підписник»."
 
 msgid "Debug mode shows errors to visitors"
 msgstr "Режим налагодження показує помилки відвідувачам"
@@ -251,10 +251,10 @@ msgid "Debug mode is on"
 msgstr "Увімкнений режим налагодження"
 
 msgid "If your developer is not looking for anything on the website now, turn this mode off."
-msgstr "Якщо розробник зараз нічого не шукає на сайті, вимкніть цей режим."
+msgstr "Якщо ваш розробник зараз не проводить діагностику сайту, вимкніть цей режим."
 
 msgid "The website's files can be edited right from the dashboard"
-msgstr "Файли сайту можна правити просто з адмін-панелі"
+msgstr "Файли сайту можна редагувати безпосередньо з адмін-панелі"
 
 msgid "Turn the file editor off: one line in wp-config.php."
 msgstr "Вимкніть редактор файлів: один рядок у wp-config.php."
@@ -266,7 +266,7 @@ msgid "Turn automatic security updates on, or agree who updates the website ever
 msgstr "Увімкніть автоматичні оновлення безпеки або домовтеся, хто оновлює сайт щотижня."
 
 msgid "An administrator is called \"admin\""
-msgstr "Адміністратора звати «admin»"
+msgstr "Адміністратор має ім'я користувача «admin»"
 
 msgid "Create an administrator with another sign-in name and delete \"admin\"."
 msgstr "Створіть адміністратора з іншим іменем входу, а «admin» видаліть."
@@ -275,7 +275,7 @@ msgid "Switched off plugins are still on the website"
 msgstr "На сайті лежать вимкнені плагіни"
 
 msgid "Delete the plugins the website does not use: switching them off is not enough."
-msgstr "Видаліть плагіни, якими сайт не користується: вимкнути недостатньо."
+msgstr "Видаліть плагіни, які не використовуєте на сайті: вимкнути їх недостатньо."
 
 msgid "This PHP version no longer gets security fixes"
 msgstr "Версія PHP більше не отримує виправлень безпеки"
@@ -287,7 +287,7 @@ msgid "This database version no longer gets security fixes"
 msgstr "Версія бази даних більше не отримує виправлень безпеки"
 
 msgid "Ask the hosting whether it fixes this version by itself and when it will move to a newer one."
-msgstr "Спитайте хостинг, чи виправляє він цю версію сам і коли перейде на новішу."
+msgstr "Зробіть запит до вашого хостинг-провайдера, чи виправляє він цю версію сам і коли перейде на новішу."
 
 msgctxt "name of a check, in the middle of a sentence"
 msgid "WordPress files"
